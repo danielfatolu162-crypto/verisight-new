@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="VeriSight analyzes images, videos, audio and text to estimate authenticity and explain the results.">
+    <title>VeriSight | Verify What's Real</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="assets/images/verisight-logo.svg" type="image/svg+xml">
+   <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+
+<!-- Animated background glow -->
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+    <nav class="nav container" aria-label="Main">
+        <a href="#home" class="logo">
+            <img src="assets/images/verisight-dark.png" alt="" width="46" height="46">
+            <span>VeriSight</span>
+        </a>
+
+        <ul class="links" id="links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#api">API</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li class="m-actions">
+                <a class="btn outline" href="pages/auth/signin.html">Sign In</a>
+               <a class="btn primary sm d-only" href="pages/auth/signin.html">
+    Get Started <i class="fa-solid fa-arrow-right"></i>
+</a>
+            </li>
+        </ul>
+
+        <div class="actions">
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark and light mode">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <a class="btn outline sm d-only" href="pages/auth/signin.html">
+        Sign In
+    </a>
+
+    <a class="btn primary" href="pages/auth/signin.html">
+    Get Started <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+    <button
+        class="icon-btn menu-btn"
+        id="menu-btn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="links">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+</div>
+    </nav>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+    <div class="hero-grid container">
+
+        <div class="copy">
+            <p class="badge rise" style="--i:0"><i class="fa-solid fa-bolt"></i> AI-Powered Verification Platform</p>
+            <h1 class="title rise" style="--i:1">Verify What's <span class="grad">Real.</span></h1>
+            <p class="lead rise" style="--i:2">Analyze images, videos, audio, and text with AI-powered forensic analysis to estimate authenticity and explain the results.</p>
+            <div class="cta rise" style="--i:3">
+<a class="btn primary lg" href="pages/auth/signin.html">
+    Analyze Now <i class="fa-solid fa-arrow-right"></i>
+</a>
+            </div>
+        </div>
+
+        <!-- Interactive glass preview -->
+        <div class="visual" id="visual-wrap">
+            <div class="stage" id="visual">
+                <span class="ring r1" aria-hidden="true"></span>
+                <span class="ring r2" aria-hidden="true"></span>
+                <div class="panel back pop" style="--d:.5s" aria-hidden="true"></div>
+
+                <div class="panel front pop" style="--d:.3s">
+                    <svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample landscape photo being analyzed">
+                        <defs>
+                            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8cff"/><stop offset="1" stop-color="#d5e9ff"/></linearGradient>
+                            <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b7fc8"/><stop offset="1" stop-color="#10335f"/></linearGradient>
+                            <path id="t" d="M0 0 8-32 16 0z" fill="#1d5a38"/>
+                        </defs>
+                        <rect width="400" height="300" fill="url(#sky)"/>
+                        <rect y="196" width="400" height="104" fill="url(#lake)"/>
+                        <g id="land">
+                            <path d="M0 175 90 105 140 150 190 95 250 160 310 118 400 178V196H0Z" fill="#6f8fc4"/>
+                            <path d="M95 196 205 38 315 196Z" fill="#a4b9da"/>
+                            <path d="M205 38 247 108 222 98 205 125 188 97 163 108Z" fill="#fff"/>
+                            <path d="M0 196V178L40 168 80 180 130 166 190 182 250 168 320 180 360 168 400 178V196Z" fill="#2b6b45"/>
+                            <use href="#t" x="8" y="196"/><use href="#t" x="34" y="196"/><use href="#t" x="62" y="196"/>
+                            <use href="#t" x="300" y="196"/><use href="#t" x="326" y="196"/><use href="#t" x="352" y="196"/><use href="#t" x="378" y="196"/>
+                        </g>
+                        <use href="#land" transform="matrix(1 0 0 -1 0 392)" opacity=".35"/>
+                    </svg>
+                    <span class="scan" aria-hidden="true"></span>
+                </div>
+
+                <div class="chip pop" style="--d:.9s" role="status">
+                    <span class="spinner" aria-hidden="true"></span><span id="chip-text">Analyzing...</span>
+                </div>
+
+                <div class="card pop" style="--d:.7s">
+                    <div class="card-head"><i class="fa-solid fa-shield-halved"></i><p>Authenticity<br>Score</p></div>
+                    <p class="score"><span id="score" data-target="92">0</span>%</p>
+                    <p class="pill"><i class="fa-solid fa-circle-check"></i> Likely Human</p>
+                    <h3>Key Indicators:</h3>
+                    <ul class="checks">
+                        <li><i class="fa-solid fa-square-check"></i> Natural Metadata</li>
+                        <li><i class="fa-solid fa-square-check"></i> Consistent Patterns</li>
+                        <li><i class="fa-solid fa-square-check"></i> No AI Artifacts</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FEATURE STRIP ================= -->
+    <div class="container">
+        <ul class="strip rise" id="features" style="--i:6">
+            <li><i class="fa-solid fa-bolt"></i><div><h3>Fast &amp; Accurate</h3><p>AI Analysis</p></div></li>
+            <li><i class="fa-solid fa-shield-halved"></i><div><h3>Trusted &amp; Secure</h3><p>Your Data is Safe</p></div></li>
+            <li><i class="fa-solid fa-globe"></i><div><h3>Multi-Format Support</h3><p>Images, Videos, Audio, Text</p></div></li>
+            <li><i class="fa-regular fa-gem"></i><div><h3>Flexible Plans</h3><p>Free &amp; Premium</p></div></li>
+        </ul>
+    </div>
+</section>
+</main>
+
+<script src="assets/js/landing.js"></script>
+</body>
+</html>

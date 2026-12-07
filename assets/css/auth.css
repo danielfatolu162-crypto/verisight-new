@@ -1,0 +1,795 @@
+/* ==========================================================
+   VeriSight AI - Auth Pages (Sign In / Sign Up / Forgot)
+   File: assets/css/auth.css
+   ========================================================== */
+
+
+/* ==========================================================
+   1. DESIGN TOKENS (change colors & sizes here)
+   ========================================================== */
+:root {
+    /* Colors */
+    --navy-900: #050d24;
+    --navy-800: #0a1838;
+    --navy-700: #112452;
+    --blue-500: #2f7bff;
+    --blue-400: #4f9bff;
+    --cyan-400: #38d4ff;
+    --white: #ffffff;
+    --text-soft: #dbe6ff;
+    --text-muted: #9fb0d6;
+    --danger: #ff5c7a;
+    --success: #2ee6a6;
+
+    /* Glass effect */
+    --glass-bg: rgb(255 255 255 / 0.07);
+    --glass-bg-hover: rgb(255 255 255 / 0.12);
+    --glass-border: rgb(255 255 255 / 0.15);
+
+    /* Gradients */
+    --gradient-brand: linear-gradient(90deg, var(--blue-500), var(--cyan-400));
+    --gradient-bg: linear-gradient(135deg, var(--navy-900), var(--navy-800) 60%, var(--navy-700));
+
+    /* Shape */
+    --radius-sm: 16px;
+    --radius-lg: 24px;
+
+    /* Motion */
+    --transition: 0.25s ease;
+
+    /* Layout */
+    --page-max-width: 1200px;
+    --card-width: 460px;
+}
+
+
+/* ==========================================================
+   2. RESET & BASE
+   ========================================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--white);
+    min-height: 100dvh;
+    background: var(--gradient-bg);
+    background-attachment: fixed;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+/* Clear keyboard focus (accessibility) */
+:focus-visible {
+    outline: 2px solid var(--cyan-400);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   3. BACKGROUND GLOWS
+   ========================================================== */
+.glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(110px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glow-1 {
+    width: 420px;
+    aspect-ratio: 1;
+    background: var(--blue-500);
+    top: -120px;
+    left: -100px;
+    opacity: 0.45;
+}
+
+.glow-2 {
+    width: 380px;
+    aspect-ratio: 1;
+    background: var(--cyan-400);
+    bottom: -140px;
+    right: -100px;
+    opacity: 0.3;
+}
+
+
+/* ==========================================================
+   4. PAGE LAYOUT (centered, never too wide)
+   ========================================================== */
+.auth-container {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr var(--card-width);
+    align-items: center;
+    gap: clamp(40px, 6vw, 80px);
+    max-width: var(--page-max-width);
+    min-height: 100dvh;
+    margin-inline: auto;
+    padding: 40px;
+}
+
+
+/* ==========================================================
+   5. LEFT SIDE
+   ========================================================== */
+.auth-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 36px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.logo img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: var(--cyan-400);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    backdrop-filter: blur(10px);
+}
+
+.hero-text h1 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+}
+
+.gradient-text {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-text p {
+    max-width: 46ch;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+.feature-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+    list-style: none;
+}
+
+.feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: var(--text-soft);
+}
+
+.feature-list i {
+    color: var(--cyan-400);
+}
+
+/* Shared floating animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+}
+
+
+/* ==========================================================
+   6. AI SCANNER VISUAL (left side)
+   ========================================================== */
+.scan-visual {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    height: 380px;
+    margin-top: 10px;
+}
+
+/* ----- Main scanning card ----- */
+.scan-card {
+    width: 82%;
+    padding: 14px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 25px 50px rgb(0 0 0 / 0.35), 0 0 40px rgb(47 123 255 / 0.2);
+}
+
+.scan-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.scan-header .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.25);
+}
+
+.scan-header small {
+    margin-left: 8px;
+}
+
+.scan-status {
+    margin-left: auto;
+    color: var(--cyan-400);
+    font-weight: 500;
+}
+
+.scan-preview {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 14px;
+    background:
+        linear-gradient(rgb(79 155 255 / 0.08) 1px, transparent 1px) 0 0 / 100% 22px,
+        linear-gradient(90deg, rgb(79 155 255 / 0.08) 1px, transparent 1px) 0 0 / 22px 100%,
+        radial-gradient(circle at 50% 35%, #1b3b86, var(--navy-900));
+}
+
+.portrait {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.85;
+}
+
+/* Corner brackets */
+.corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--cyan-400);
+    opacity: 0.9;
+}
+.corner.tl { top: 12px;    left: 12px;  border-right: 0; border-bottom: 0; border-top-left-radius: 6px; }
+.corner.tr { top: 12px;    right: 12px; border-left: 0;  border-bottom: 0; border-top-right-radius: 6px; }
+.corner.bl { bottom: 12px; left: 12px;  border-right: 0; border-top: 0;    border-bottom-left-radius: 6px; }
+.corner.br { bottom: 12px; right: 12px; border-left: 0;  border-top: 0;    border-bottom-right-radius: 6px; }
+
+/* Detection hotspots */
+.hotspot {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--danger);
+    box-shadow: 0 0 0 0 rgb(255 92 122 / 0.7);
+    animation: pulse 2s infinite;
+}
+.hotspot.h1 { top: 38%; left: 44%; }
+.hotspot.h2 { top: 60%; left: 62%; animation-delay: 0.8s; }
+
+@keyframes pulse {
+    70%  { box-shadow: 0 0 0 14px rgb(255 92 122 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(255 92 122 / 0); }
+}
+
+/* Moving scan line */
+.scan-line {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 3px;
+    background: var(--cyan-400);
+    box-shadow: 0 0 18px 4px rgb(56 212 255 / 0.8);
+    animation: scan 3.2s ease-in-out infinite alternate;
+}
+
+.scan-line::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 3px;
+    height: 60px;
+    background: linear-gradient(to top, rgb(56 212 255 / 0.25), transparent);
+}
+
+@keyframes scan {
+    from { top: 0; }
+    to   { top: calc(100% - 3px); }
+}
+
+/* ----- Result card ----- */
+.result-card {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 62%;
+    padding: 16px;
+    background: rgb(10 24 56 / 0.85);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 20px 45px rgb(0 0 0 / 0.45);
+    animation: float 5s ease-in-out infinite;
+}
+
+.result-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.result-top small {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.result-top strong {
+    font-size: 1.05rem;
+    color: var(--danger);
+}
+
+/* Circular progress ring */
+.ring {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: conic-gradient(var(--cyan-400) 0 94%, rgb(255 255 255 / 0.1) 0);
+}
+
+.ring span {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--navy-800);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Progress bars */
+.meter {
+    margin-top: 10px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.bar {
+    height: 6px;
+    margin-top: 5px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.1);
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    width: var(--w);
+    border-radius: inherit;
+    background: var(--gradient-brand);
+    animation: fill 1.6s ease-out both;
+}
+
+@keyframes fill {
+    from { width: 0; }
+}
+
+/* ----- Floating chips ----- */
+.chip {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    animation: float 4s ease-in-out infinite;
+}
+
+.chip i { color: var(--cyan-400); }
+
+.chip-image { top: -14px;   right: 6%;   animation-delay: 0s; }
+.chip-video { top: 30%;     right: -6px; animation-delay: 0.6s; }
+.chip-audio { bottom: 38%;  left: -14px; animation-delay: 1.2s; }
+.chip-text  { bottom: -8px; left: 8%;    animation-delay: 1.8s; }
+
+
+/* ==========================================================
+   7. RIGHT SIDE - GLASS CARD
+   ========================================================== */
+.auth-right {
+    display: grid;
+    place-items: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: var(--card-width);
+    padding: clamp(28px, 4vw, 40px) clamp(22px, 4vw, 36px);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow:
+        0 25px 60px rgb(0 0 0 / 0.4),
+        0 0 40px rgb(47 123 255 / 0.12);
+}
+
+.card-header {
+    margin-bottom: 28px;
+}
+
+.card-header h2 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.card-header p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+
+/* ==========================================================
+   8. FORM INPUTS
+   ========================================================== */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-soft);
+}
+
+.input-wrap {
+    position: relative;
+}
+
+/* Icon on the left */
+.input-wrap > i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: color var(--transition);
+}
+
+.input-wrap:focus-within > i {
+    color: var(--blue-400);
+}
+
+.input-wrap input {
+    width: 100%;
+    padding: 14px 46px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--white);
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+.input-wrap input::placeholder {
+    color: #6f82ad;
+}
+
+.input-wrap input:focus {
+    background: rgb(255 255 255 / 0.08);
+    border-color: var(--blue-400);
+    box-shadow: 0 0 0 4px rgb(79 155 255 / 0.2);
+}
+
+/* Error / success states (add the class with JS later) */
+.input-group.error .input-wrap input {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 4px rgb(255 92 122 / 0.15);
+}
+
+.input-group.success .input-wrap input {
+    border-color: var(--success);
+}
+
+.error-message {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: var(--danger);
+}
+
+/* Show / hide password button */
+.toggle-password {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color var(--transition), background var(--transition);
+}
+
+.toggle-password:hover {
+    color: var(--white);
+    background: var(--glass-bg);
+}
+
+/* Stop Chrome autofill from turning inputs white */
+.input-wrap input:-webkit-autofill,
+.input-wrap input:-webkit-autofill:hover,
+.input-wrap input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--white);
+    caret-color: var(--white);
+    box-shadow: 0 0 0 1000px #0f2250 inset;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+
+/* ==========================================================
+   9. REMEMBER ME / FORGOT PASSWORD
+   ========================================================== */
+.form-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 24px;
+    font-size: 0.88rem;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.remember input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--blue-500);
+}
+
+.form-options a {
+    font-weight: 500;
+    color: var(--blue-400);
+    transition: color var(--transition);
+}
+
+.form-options a:hover {
+    color: var(--cyan-400);
+}
+
+
+/* ==========================================================
+   10. BUTTONS
+   ========================================================== */
+.signin-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--gradient-brand);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgb(47 123 255 / 0.45);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.signin-btn i {
+    transition: transform var(--transition);
+}
+
+.signin-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 38px rgb(56 212 255 / 0.5);
+}
+
+.signin-btn:hover i {
+    transform: translateX(4px);
+}
+
+.signin-btn:active {
+    transform: translateY(0);
+}
+
+.signin-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Divider: ---- or continue with ---- */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-block: 26px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--glass-border);
+}
+
+/* Google / Apple buttons */
+.social-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    font-size: 0.9rem;
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.social-btn:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--blue-400);
+}
+
+.signup-link {
+    margin-top: 26px;
+    font-size: 0.92rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.signup-link a {
+    font-weight: 600;
+    color: var(--cyan-400);
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================================
+   11. RESPONSIVE
+   ========================================================== */
+
+/* Tablet & mobile: stack the layout */
+@media (max-width: 900px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 24px 20px 40px;
+    }
+
+    .auth-left {
+        gap: 20px;
+    }
+
+    .feature-list,
+    .scan-visual {
+        display: none;
+    }
+
+    .auth-card {
+        margin-inline: auto;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .social-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================
+   12. ACCESSIBILITY - respect "reduce motion" setting
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

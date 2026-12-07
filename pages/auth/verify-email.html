@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password | VeriSight AI</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Shared look (same as sign-up) + forgot.css (success view) + logo -->
+    <link rel="stylesheet" href="../../assets/css/signup.css">
+    <link rel="stylesheet" href="../../assets/css/forgot.css">
+    <link rel="stylesheet" href="../../assets/css/logo.css">
+</head>
+
+<body class="has-logo">
+
+<!-- Logo (same on every page) -->
+<header class="site-logo">
+    <a href="signin.html" class="site-logo__link" aria-label="VeriSight AI home">
+        <img src="../../assets/images/verisight-dark.png" alt="">
+        <span>VeriSight AI</span>
+    </a>
+</header>
+
+<main class="auth-container">
+
+    <!-- LEFT SIDE -->
+    <section class="auth-left">
+
+        <span class="badge">
+            <i class="fa-solid fa-shield-halved"></i>
+            Detect &bull; Verify &bull; Stay Safe
+        </span>
+
+        <h1>Create a new <span class="accent">Password</span></h1>
+
+        <p class="lead">
+            Your new password should be strong, secure, and different
+            from your previous password.
+        </p>
+
+        <ul class="feature-list">
+            <li><i class="fa-solid fa-circle-check"></i> Use at least 8 characters</li>
+            <li><i class="fa-solid fa-circle-check"></i> Mix letters, numbers and symbols</li>
+            <li><i class="fa-solid fa-circle-check"></i> Pick one you haven't used before</li>
+        </ul>
+
+        <div class="hero-visual">
+            <img
+                src="../../assets/images/illustration.svg"
+                class="hero-image"
+                alt="VeriSight AI detection preview">
+        </div>
+
+    </section>
+
+    <!-- RIGHT SIDE -->
+    <section class="auth-right">
+
+        <div class="auth-card">
+
+            <!-- VIEW 1: the form -->
+            <div id="formView">
+
+                <div class="card-icon"><i class="fa-solid fa-lock"></i></div>
+
+                <header class="card-header">
+                    <h2>Reset Password</h2>
+                    <p>Choose a new password for your account</p>
+                </header>
+
+                <form id="resetForm" novalidate>
+
+                    <!-- New password -->
+                    <div class="input-group">
+                        <label for="password">New Password</label>
+                        <div class="field">
+                            <i class="fa-solid fa-lock field-icon"></i>
+                            <input type="password" id="password" name="password"
+                                   placeholder="Enter new password"
+                                   autocomplete="new-password" required>
+                            <button type="button" class="toggle-password" aria-label="Show password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="strength-row" aria-hidden="true">
+                            <div class="strength"><span></span><span></span><span></span><span></span></div>
+                            <small class="strength-text"></small>
+                        </div>
+                        <small class="error-msg" aria-live="polite"></small>
+                    </div>
+
+                    <!-- Confirm password -->
+                    <div class="input-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="field">
+                            <i class="fa-solid fa-lock field-icon"></i>
+                            <input type="password" id="confirmPassword" name="confirmPassword"
+                                   placeholder="Confirm new password"
+                                   autocomplete="new-password" required>
+                            <button type="button" class="toggle-password" aria-label="Show password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <small class="error-msg" aria-live="polite"></small>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span class="btn-label">Save New Password <i class="fa-solid fa-arrow-right"></i></span>
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                    </button>
+
+                </form>
+
+                <p class="bottom-text">
+                    <a href="signin.html"><i class="fa-solid fa-arrow-left"></i> Back to Sign In</a>
+                </p>
+
+            </div>
+
+            <!-- VIEW 2: shown after the password is saved -->
+            <div id="successView" class="success-panel" tabindex="-1" hidden>
+
+                <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+
+                <h2>Password updated</h2>
+                <p>Your password has been changed.<br>You can now sign in with your new password.</p>
+
+                <a href="signin.html" class="submit-btn btn-link">Go to Sign In</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Toast message (filled by JS) -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../assets/js/reset.js"></script>
+
+</body>
+</html>

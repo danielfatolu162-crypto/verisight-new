@@ -1,0 +1,64 @@
+/* =========================================================
+   VeriSight AI : verify.css
+   Extras for the verify-email page.
+   Load it AFTER signup.css (it uses the same color variables).
+   ========================================================= */
+
+.verify-panel {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.verify-icon {
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    animation: pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+.verify-panel h2 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--white);
+}
+.verify-panel p { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
+.verify-panel .hint { font-size: 0.88rem; }
+
+/* Shows the address the email was sent to */
+.email-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--field-bg);
+    border: 1px solid var(--border);
+    word-break: break-all;
+}
+.email-pill i { color: var(--cyan); }
+.email-pill[hidden] { display: none; } /* lets the "hidden" attribute work */
+
+/* Resend button */
+.verify-panel .submit-btn { width: 100%; margin-top: 8px; }
+.auth-card .submit-btn:disabled { opacity: 0.65; }
+
+.verify-panel .bottom-text { margin-top: 10px; }
+.small-line { font-size: 0.9rem; }
+.small-line a { font-weight: 600; }

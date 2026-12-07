@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | VeriSight AI</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS (new file, so your sign-in styles stay untouched) -->
+    <link rel="stylesheet" href="../../assets/css/signup.css">
+</head>
+
+<body>
+
+<main class="auth-container">
+
+    <!-- LEFT SIDE -->
+    <section class="auth-left">
+
+        <span class="badge">
+            <i class="fa-solid fa-shield-halved"></i>
+            Detect &bull; Verify &bull; Stay Safe
+        </span>
+
+        <h1>Join <span class="accent">VeriSight</span></h1>
+
+        <p class="lead">
+            Create your account to start analyzing AI-generated images,
+            videos, audio and documents with VeriSight AI.
+        </p>
+
+        <ul class="feature-list">
+            <li><i class="fa-solid fa-circle-check"></i> Fast and accurate AI detection</li>
+            <li><i class="fa-solid fa-circle-check"></i> Detailed authenticity reports</li>
+            <li><i class="fa-solid fa-circle-check"></i> Your files stay private and secure</li>
+        </ul>
+
+        <!-- YOUR IMAGE GOES HERE: replace the file at this path with your illustration -->
+        <div class="hero-visual">
+            <img
+                src="../../assets/images/illustration.svg"
+                class="hero-image"
+                alt="VeriSight AI detection preview">
+        </div>
+
+    </section>
+
+    <!-- RIGHT SIDE -->
+    <section class="auth-right">
+
+        <div class="auth-card">
+
+            <header class="card-header">
+                <h2>Create Account</h2>
+                <p>Enter your details to get started</p>
+            </header>
+
+            <form id="signupForm" novalidate>
+
+                <!-- Full name -->
+                <div class="input-group">
+                    <label for="fullName">Full Name</label>
+                    <div class="field">
+                        <i class="fa-regular fa-user field-icon"></i>
+                        <input type="text" id="fullName" name="fullName"
+                               placeholder="Enter your full name"
+                               autocomplete="name" required>
+                    </div>
+                    <small class="error-msg" aria-live="polite"></small>
+                </div>
+
+                <!-- Email -->
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <div class="field">
+                        <i class="fa-regular fa-envelope field-icon"></i>
+                        <input type="email" id="email" name="email"
+                               placeholder="you@example.com"
+                               autocomplete="email" required>
+                    </div>
+                    <small class="error-msg" aria-live="polite"></small>
+                </div>
+
+                <!-- Password -->
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="field">
+                        <i class="fa-solid fa-lock field-icon"></i>
+                        <input type="password" id="password" name="password"
+                               placeholder="Create a password"
+                               autocomplete="new-password" required>
+                        <button type="button" class="toggle-password" aria-label="Show password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="strength-row" aria-hidden="true">
+                        <div class="strength"><span></span><span></span><span></span><span></span></div>
+                        <small class="strength-text"></small>
+                    </div>
+                    <small class="error-msg" aria-live="polite"></small>
+                </div>
+
+                <!-- Confirm password -->
+                <div class="input-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="field">
+                        <i class="fa-solid fa-lock field-icon"></i>
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                               placeholder="Confirm your password"
+                               autocomplete="new-password" required>
+                        <button type="button" class="toggle-password" aria-label="Show password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <small class="error-msg" aria-live="polite"></small>
+                </div>
+
+                <!-- Terms -->
+                <div class="input-group">
+                    <label class="checkbox">
+                        <input type="checkbox" id="terms" required>
+                        <span class="checkmark"></span>
+                        <span>I agree to the <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a></span>
+                    </label>
+                    <small class="error-msg" aria-live="polite"></small>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span class="btn-label">Create Account <i class="fa-solid fa-arrow-right"></i></span>
+                    <span class="btn-spinner" aria-hidden="true"></span>
+                </button>
+
+            </form>
+
+            <div class="divider"><span>or continue with</span></div>
+
+            <div class="social-row">
+                <button type="button" class="social-btn" data-provider="Google">
+                    <i class="fa-brands fa-google"></i> Google
+                </button>
+                <button type="button" class="social-btn" data-provider="Apple">
+                    <i class="fa-brands fa-apple"></i> Apple
+                </button>
+            </div>
+
+            <p class="bottom-text">
+                Already have an account? <a href="signin.html">Sign In</a>
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Toast message (filled by JS) -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../assets/js/signup.js"></script>
+
+</body>
+</html>
