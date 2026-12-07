@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | VeriSight AI</title>
+
+    <!-- Apply the saved theme before the page paints (no flash) -->
+    <script>
+        try {
+            document.documentElement.dataset.theme =
+                localStorage.getItem("verisight_theme") === "light" ? "light" : "dark";
+        } catch (e) { /* storage blocked: stay dark */ }
+    </script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Dark overlay behind the sidebar on phones -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ===================================== -->
+    <!-- SIDEBAR -->
+    <!-- ===================================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+
+        <a href="dashboard.html" class="brand" aria-label="VeriSight AI dashboard">
+            <img src="../../assets/images/verisight-dark.png" alt="">
+            <span>VeriSight AI</span>
+        </a>
+
+        <nav class="nav">
+            <a href="dashboard.html" class="nav-link active" aria-current="page"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="../analyzer/analyzer.html" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i> Analyze</a>
+            <a href="../history/history.html" class="nav-link"><i class="fa-regular fa-clock"></i> History</a>
+            <a href="../reports/saved-reports.html" class="nav-link"><i class="fa-regular fa-bookmark"></i> Saved Reports</a>
+            <a href="../subscription/subscription.html" class="nav-link"><i class="fa-regular fa-gem"></i> Subscription</a>
+        </nav>
+
+        <div class="nav-divider"></div>
+
+        <nav class="nav">
+            <a href="../settings/settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="../help/help.html" class="nav-link"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
+        </nav>
+
+        <div class="side-upgrade">
+            <div class="crown"><i class="fa-solid fa-crown"></i></div>
+            <h3>Upgrade to Pro</h3>
+            <p>Unlock unlimited scans, advanced analysis, and more.</p>
+            <a href="../subscription/subscription.html" class="btn btn-white">Upgrade Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <button type="button" class="nav-link logout" id="logoutBtn">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </button>
+
+    </aside>
+
+    <!-- ===================================== -->
+    <!-- MAIN AREA -->
+    <!-- ===================================== -->
+    <div class="main">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <button type="button" class="icon-btn" id="menuBtn" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <label class="search" for="searchInput">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="searchInput" placeholder="Search analyses, files, or reports..." autocomplete="off">
+                
+            </label>
+
+            <div class="topbar-right">
+
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between dark and light theme">
+                    <i class="fa-solid fa-sun"></i>
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button type="button" class="icon-btn bell has-unread" id="bellBtn" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="user">
+                    <button type="button" class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
+                        <span class="avatar" id="topAvatar" aria-hidden="true">D</span>
+                        <span class="user-name" id="topUserName">Daniel</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="user-menu" id="userMenu" hidden>
+                        <div class="user-menu-head">
+                            <strong id="menuFullName">Daniel Okafor</strong>
+                            <small id="menuEmail"></small>
+                        </div>
+                        <a href="../settings/settings.html#profile"><i class="fa-regular fa-user"></i> My Profile</a>
+                        <a href="../settings/settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <button type="button" id="menuTheme" class="menu-theme"><i class="fa-solid fa-circle-half-stroke"></i> Switch theme</button>
+                        <button type="button" id="menuLogout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <main class="content">
+
+            <!-- ===================================== -->
+            <!-- WELCOME BANNER -->
+            <!-- ===================================== -->
+            <section class="hero">
+
+                <div class="hero-text">
+                    <h1>
+                        <span id="greeting">Good Evening</span>,
+                        <span class="accent" id="heroName">Daniel</span>
+                        <span class="wave" aria-hidden="true">&#128075;</span>
+                    </h1>
+                    <p>Welcome back to VeriSight AI.<br>Ready to verify your next file and detect what's real or AI-generated?</p>
+
+                    <div class="hero-actions">
+                        <a href="../analyzer/analyzer.html" class="btn btn-primary"><i class="fa-solid fa-arrow-up-from-bracket"></i> Analyze Now <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="../history/history.html" class="btn btn-outline">View History</a>
+                    </div>
+                </div>
+
+                <!-- Hero art (inline SVG, no image file needed) -->
+                <svg class="hero-art" viewBox="0 0 380 250" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#4f8bff"/><stop offset="1" stop-color="#2447c9"/>
+                        </linearGradient>
+                        <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#6cc4ff" stop-opacity=".55"/><stop offset="1" stop-color="#2f6bff" stop-opacity=".25"/>
+                        </linearGradient>
+                        <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+                            <stop offset="0" stop-color="#2f6bff" stop-opacity=".55"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="200" cy="125" rx="180" ry="110" fill="url(#glow)"/>
+                    <ellipse cx="200" cy="130" rx="165" ry="62" fill="none" stroke="#6cc4ff" stroke-opacity=".35" transform="rotate(-14 200 130)"/>
+
+                    <g class="art-float">
+                        <rect x="92" y="22" width="104" height="82" rx="14" fill="url(#tile)" stroke="#9cc7ff" stroke-opacity=".5"/>
+                        <circle cx="168" cy="48" r="9" fill="#cfe6ff"/>
+                        <path d="M104 92l30-34 22 24 12-12 18 22z" fill="#cfe6ff"/>
+
+                        <rect x="38" y="112" width="92" height="68" rx="14" fill="url(#tile)" stroke="#9cc7ff" stroke-opacity=".5"/>
+                        <path d="M70 130v32l30-16z" fill="#e6f1ff"/>
+
+                        <rect x="112" y="150" width="82" height="76" rx="14" fill="url(#tile)" stroke="#9cc7ff" stroke-opacity=".5"/>
+                        <path d="M132 176h44M154 176v34" stroke="#e6f1ff" stroke-width="8" stroke-linecap="round"/>
+                    </g>
+
+                    <g>
+                        <path d="M272 40l58 20v62c0 36-26 60-58 74-32-14-58-38-58-74V60z" fill="url(#shield)" stroke="#6cc4ff" stroke-width="5" stroke-linejoin="round"/>
+                        <path d="M244 118l20 20 38-44" fill="none" stroke="#e6f1ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                </svg>
+
+            </section>
+
+            <!-- ===================================== -->
+            <!-- DASHBOARD STATISTICS -->
+            <!-- ===================================== -->
+            <section class="stats-section" aria-label="Your statistics">
+
+                <div class="stat-card" data-tone="blue">
+
+                    <div class="stat-top">
+                        <div class="stat-icon blue"><i class="fa-solid fa-layer-group"></i></div>
+                        <span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> <span class="trend-text">+12%</span></span>
+                    </div>
+
+                    <h4>Total Analyses</h4>
+                    <h2 id="totalAnalyses">124</h2>
+                    <small>12 new analyses today</small>
+                    <div class="spark" aria-hidden="true"></div>
+
+                </div>
+
+                <div class="stat-card" data-tone="purple">
+
+                    <div class="stat-top">
+                        <div class="stat-icon purple"><i class="fa-solid fa-image"></i></div>
+                        <span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> <span class="trend-text">+6%</span></span>
+                    </div>
+
+                    <h4>AI Images</h4>
+                    <h2 id="aiImages">46</h2>
+                    <small>Detected this week</small>
+                    <div class="spark" aria-hidden="true"></div>
+
+                </div>
+
+                <div class="stat-card" data-tone="green">
+
+                    <div class="stat-top">
+                        <div class="stat-icon green"><i class="fa-solid fa-user-check"></i></div>
+                        <span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> <span class="trend-text">+8%</span></span>
+                    </div>
+
+                    <h4>Human Content</h4>
+                    <h2 id="humanContent">78</h2>
+                    <small>Verified authentic</small>
+                    <div class="spark" aria-hidden="true"></div>
+
+                </div>
+
+                <div class="stat-card" data-tone="cyan">
+
+                    <div class="stat-top">
+                        <div class="stat-icon cyan"><i class="fa-solid fa-bullseye"></i></div>
+                        <span class="trend positive"><span class="trend-text">98.4%</span></span>
+                    </div>
+
+                    <h4>Detection Accuracy</h4>
+                    <h2 id="accuracy">98.4%</h2>
+                    <small>AI Detection Engine</small>
+                    <div class="spark" aria-hidden="true"></div>
+
+                </div>
+
+            </section>
+
+            <!-- ===================================== -->
+            <!-- QUICK ACTIONS / RECENT ACTIVITY / USAGE -->
+            <!-- ===================================== -->
+            <section class="dash-grid">
+
+                <!-- Quick actions -->
+                <div class="panel">
+                    <h3 class="panel-title"><i class="fa-solid fa-bolt"></i> Quick Actions</h3>
+
+                    <div class="qa-grid">
+                        <a href="../analyze/analyze.html?type=file" class="qa-tile primary">
+                            <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                            <strong>Upload File</strong>
+                            <small>Analyze any file (image, video, or document)</small>
+                        </a>
+                        <a href="../analyze/analyze.html?type=image" class="qa-tile">
+                            <i class="fa-regular fa-image"></i>
+                            <strong>Scan Image</strong>
+                            <small>Check if an image is AI-generated</small>
+                        </a>
+                        <a href="../analyze/analyze.html?type=video" class="qa-tile">
+                            <i class="fa-regular fa-circle-play"></i>
+                            <strong>Analyze Video</strong>
+                            <small>Detect AI-generated video content</small>
+                        </a>
+                        <a href="../analyze/analyze.html?type=text" class="qa-tile">
+                            <i class="fa-solid fa-font"></i>
+                            <strong>Detect AI Text</strong>
+                            <small>Verify if text was written by AI</small>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recent activity (filled by dashboard.js) -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3 class="panel-title"><i class="fa-regular fa-clock"></i> Recent Activity</h3>
+                        <a href="../history/history.html" class="link-small">View All <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+
+                    <ul class="activity" id="activityList"></ul>
+                    <p class="empty" id="activityEmpty" hidden></p>
+                </div>
+
+                <!-- Usage + Pro -->
+                <div class="side-col">
+
+                    <div class="panel usage">
+                        <h3 class="panel-title"><i class="fa-solid fa-layer-group"></i> Usage <span class="plan" id="planName">(Free Plan)</span></h3>
+                        <p class="usage-count"><strong id="usageUsed">73</strong> / <span id="usageLimit">100</span> scans</p>
+                        <div class="usage-row">
+                            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="73" id="usageBar">
+                                <span id="usageFill"></span>
+                            </div>
+                            <b id="usagePercent">73%</b>
+                        </div>
+                    </div>
+
+                    <div class="pro-card">
+                        <h3><i class="fa-solid fa-crown"></i> Upgrade to VeriSight Pro</h3>
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> Unlimited analyses</li>
+                            <li><i class="fa-solid fa-check"></i> Higher accuracy</li>
+                            <li><i class="fa-solid fa-check"></i> Export detailed reports (PDF)</li>
+                            <li><i class="fa-solid fa-check"></i> API access for developers</li>
+                        </ul>
+                        <a href="../subscription/subscription.html" class="btn btn-white">Upgrade Now <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+</div>
+
+<!-- Toast message (filled by JS) -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../assets/js/dashboard.js"></script>
+
+</body>
+</html>

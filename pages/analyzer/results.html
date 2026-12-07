@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Result | VeriSight AI</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+        href="../../assets/css/result.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- =========================
+            Sidebar
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-eye"></i>
+
+            <span>VeriSight AI</span>
+
+        </div>
+
+        <nav>
+
+            <ul>
+
+                <li>
+
+                    <a href="../dashboard/dashboard.html">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        Dashboard
+
+                    </a>
+
+                </li>
+
+                <li class="active">
+
+                    <a href="analyzer.html">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        Analyze
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="#">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        History
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="#">
+
+                        <i class="fa-regular fa-bookmark"></i>
+
+                        Saved Reports
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="#">
+
+                        <i class="fa-solid fa-crown"></i>
+
+                        Subscription
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="#">
+
+                        <i class="fa-solid fa-gear"></i>
+
+                        Settings
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="#">
+
+                        <i class="fa-solid fa-circle-question"></i>
+
+                        Help & Support
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <div class="sidebar-upgrade">
+
+            <div class="crown">
+
+                <i class="fa-solid fa-crown"></i>
+
+            </div>
+
+            <h3>Upgrade to Pro</h3>
+
+            <p>
+
+                Unlock unlimited scans,
+                advanced AI detection,
+                and detailed PDF reports.
+
+            </p>
+
+            <button>
+
+                Upgrade Now
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </div>
+
+        <div class="logout">
+
+            <a href="#">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- ===========================
+            Main Content
+    ============================ -->
+
+    <main class="main-content">
+
+        <!-- Top Navigation -->
+
+        <header class="topbar">
+
+            <div class="left">
+
+                <button id="menuBtn">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        placeholder="Search analyses, files, or reports...">
+
+                </div>
+
+            </div>
+
+            <div class="right">
+
+                <button class="icon-btn">
+
+                    <i class="fa-solid fa-sun"></i>
+
+                </button>
+
+                <button class="icon-btn">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                </button>
+
+                <div class="profile">
+
+                    <div class="avatar" id="userAvatar">
+
+                        D
+
+                    </div>
+
+                    <div>
+
+                        <h4 id="userName">
+
+                            Daniel
+
+                        </h4>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Page Header -->
+
+        <section class="result-header">
+
+            <div class="header-left">
+
+                <a href="analyzer.html" class="back-btn">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to Analyze
+
+                </a>
+
+                <div class="page-title">
+
+                    <div class="title-icon">
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h1>
+
+                            Analysis Result
+
+                        </h1>
+
+                        <p>
+
+                            Here's the AI detection result for your uploaded content.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="date-card">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    Dec 7, 2026, 10:32 PM
+
+                </div>
+
+                <button class="share-btn">
+
+                    <i class="fa-solid fa-share-nodes"></i>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ============================
+                Result Grid
+        ============================= -->
+
+        <section class="result-grid">
+
+            <!-- Uploaded Image -->
+
+            <div class="image-card">
+
+                <div class="image-tag">
+
+                    <i class="fa-solid fa-image"></i>
+
+                    Image
+
+                </div>
+
+                <img
+                    src="../../assets/images/sample-image.jpg"
+                    alt="Uploaded Image">
+
+                <div class="file-info">
+
+                    <div>
+
+                        <h3>
+
+                            portrait.png
+
+                        </h3>
+
+                        <p>
+
+                            2.4 MB • 1024 × 1080
+
+                        </p>
+
+                    </div>
+
+                    <button>
+
+                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- AI Score -->
+
+            <div class="score-card">
+
+                <div class="circle-score">
+
+                    <div class="score-value">
+
+                        <h2>
+
+                            94%
+
+                        </h2>
+
+                        <span>
+
+                            AI Likelihood
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="result-badge">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                    Likely AI-Generated
+
+                </div>
+
+                <p>
+
+                    This content shows strong signs of being generated by AI with a confidence score of 94%.
+
+                </p>
+
+                <div class="score-bottom">
+
+                    <div class="mini-card">
+
+                        <i class="fa-solid fa-bullseye"></i>
+
+                        <div>
+
+                            <small>Confidence</small>
+
+                            <h3>94%</h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mini-card danger">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <div>
+
+                            <small>Result</small>
+
+                            <h3>AI Generated</h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Detection Breakdown -->
+
+            <div class="breakdown-card">
+
+                <h2>
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    Detection Breakdown
+
+                </h2>
+
+                <div class="progress-item">
+
+                    <span>Texture & Detail</span>
+
+                    <strong>97%</strong>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div style="width:97%"></div>
+
+                </div>
+
+                <div class="progress-item">
+
+                    <span>Lighting & Shadows</span>
+
+                    <strong>92%</strong>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div style="width:92%"></div>
+
+                </div>
+
+                <div class="progress-item">
+
+                    <span>Noise Pattern</span>
+
+                    <strong>88%</strong>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div style="width:88%"></div>
+
+                </div>
+
+                <div class="progress-item">
+
+                    <span>Edge Consistency</span>
+
+                    <strong>95%</strong>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div style="width:95%"></div>
+
+                </div>
+
+                <div class="progress-item">
+
+                    <span>Metadata Analysis</span>
+
+                    <strong>90%</strong>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div style="width:90%"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+                <!-- ============================
+                Bottom Section
+        ============================= -->
+
+        <section class="bottom-grid">
+
+            <!-- Analysis Summary -->
+
+            <div class="summary-card">
+
+                <h2>
+
+                    <i class="fa-solid fa-file-lines"></i>
+
+                    Analysis Summary
+
+                </h2>
+
+                <p>
+
+                    The AI detection engine identified multiple synthetic
+                    characteristics commonly found in AI-generated images.
+
+                    These include highly consistent textures, uniform lighting,
+                    repeated edge patterns, and metadata inconsistencies.
+
+                    Based on all extracted features, VeriSight AI estimates
+                    there is a <strong>94% probability</strong> that this
+                    image was generated using artificial intelligence.
+
+                </p>
+
+            </div>
+
+            <!-- File Metadata -->
+
+            <div class="metadata-card">
+
+                <h2>
+
+                    <i class="fa-solid fa-layer-group"></i>
+
+                    File Metadata
+
+                </h2>
+
+                <div class="metadata-grid">
+
+                    <div class="meta-item">
+
+                        <span>File Type</span>
+
+                        <strong>PNG Image</strong>
+
+                    </div>
+
+                    <div class="meta-item">
+
+                        <span>Color Space</span>
+
+                        <strong>RGB</strong>
+
+                    </div>
+
+                    <div class="meta-item">
+
+                        <span>File Size</span>
+
+                        <strong>2.4 MB</strong>
+
+                    </div>
+
+                    <div class="meta-item">
+
+                        <span>Compression</span>
+
+                        <strong>Optimized</strong>
+
+                    </div>
+
+                    <div class="meta-item">
+
+                        <span>Resolution</span>
+
+                        <strong>1024 × 1080</strong>
+
+                    </div>
+
+                    <div class="meta-item">
+
+                        <span>Created</span>
+
+                        <strong>Dec 7, 2026</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================
+                Action Buttons
+        ============================= -->
+
+        <section class="result-actions">
+
+            <button class="primary-btn">
+
+                <i class="fa-solid fa-download"></i>
+
+                Download Report (PDF)
+
+            </button>
+
+            <button class="secondary-btn">
+
+                <i class="fa-solid fa-rotate-right"></i>
+
+                Analyze Another File
+
+            </button>
+
+            <button class="secondary-btn">
+
+                <i class="fa-solid fa-house"></i>
+
+                Back to Dashboard
+
+            </button>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- ============================
+        JavaScript
+================================ -->
+
+<script src="../../assets/js/result.js"></script>
+
+<script>
+
+/*
+=============================================
+Temporary Demo Data
+Backend will replace this later.
+=============================================
+*/
+
+const user = {
+
+    name: "Daniel"
+
+};
+
+document.getElementById("userName").textContent = user.name;
+
+document.getElementById("userAvatar").textContent =
+user.name.charAt(0).toUpperCase();
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,226 @@
+/* =========================================================
+   VeriSight AI : app-shell.js
+   Code that EVERY signed-in page shares:
+   user name + avatar, theme, sidebar, user menu, logout,
+   notification bell and the Ctrl + K search shortcut.
+
+   Load it BEFORE the page's own script:
+     <script src="../../assets/js/app-shell.js"></script>
+     <script src="../../assets/js/dashboard.js"></script>
+
+   BACKEND LATER: getUser() is the one place that needs your API.
+   ========================================================= */
+
+(() => {
+    "use strict";
+
+    const USER_KEY = "verisight_user";   // localStorage key for the logged-in user
+    const THEME_KEY = "verisight_theme"; // localStorage key for dark / light
+    const SIGNIN_PAGE = "../auth/signin.html";
+    const HISTORY_PAGE = "../history/history.html";
+
+    // Used only when nobody is saved in localStorage yet (DEMO DATA).
+    const DEMO_USER = {
+        fullName: "Daniel Okafor",
+        email: "daniel@example.com",
+        avatarUrl: "" // leave empty to show the first letter of the name
+    };
+
+    /* ---------- Small helpers ---------- */
+
+    const $ = (selector, parent = document) => parent.querySelector(selector);
+
+    // Creates an element and sets its text safely (no HTML injection)
+    function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function showToast(message) {
+        const toast = $("#toast");
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- User, name and avatar ---------- */
+
+    function getUser() {
+        // TODO (backend): fetch the real user here, for example from /api/auth/me
+        let saved = {};
+        try {
+            saved = JSON.parse(localStorage.getItem(USER_KEY)) || {};
+        } catch (error) {
+            saved = {};
+        }
+        return { ...DEMO_USER, ...saved };
+    }
+
+    function getFirstName(fullName) {
+        const first = (fullName || "").trim().split(/\s+/)[0];
+        return first || "there";
+    }
+
+    // First letter of the name, in capitals (works with any language)
+    function getInitial(fullName) {
+        const first = Array.from((fullName || "").trim())[0];
+        return first ? first.toUpperCase() : "?";
+    }
+
+    // Puts the photo in the avatar, or the first letter if there is no photo
+    function renderAvatar(container, user) {
+        container.textContent = getInitial(user.fullName);
+
+        if (user.avatarUrl) {
+            const img = document.createElement("img");
+            img.alt = "";
+            img.addEventListener("load", () => container.replaceChildren(img));
+            // If the photo fails to load, the letter simply stays
+            img.src = user.avatarUrl;
+        }
+    }
+
+    function renderUser() {
+        const user = getUser();
+        const firstName = getFirstName(user.fullName);
+
+        const setText = (selector, text) => {
+            const node = $(selector);
+            if (node) node.textContent = text;
+        };
+
+        setText("#topUserName", firstName);
+        setText("#heroName", firstName); // only exists on the dashboard
+        setText("#menuFullName", user.fullName || firstName);
+        setText("#menuEmail", user.email || "");
+
+        const avatar = $("#topAvatar");
+        if (avatar) renderAvatar(avatar, user);
+    }
+
+    /* ---------- Theme (dark / light) ---------- */
+
+    function toggleTheme() {
+        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        document.documentElement.dataset.theme = next;
+        try {
+            localStorage.setItem(THEME_KEY, next);
+        } catch (error) { /* storage blocked: theme just won't be remembered */ }
+    }
+
+    /* ---------- Sidebar ---------- */
+
+    function setupSidebar() {
+        const body = document.body;
+        const isMobile = () => window.matchMedia("(max-width: 900px)").matches;
+
+        $("#menuBtn")?.addEventListener("click", () => {
+            body.classList.toggle(isMobile() ? "sidebar-open" : "sidebar-collapsed");
+        });
+
+        $("#overlay")?.addEventListener("click", () => body.classList.remove("sidebar-open"));
+
+        // Close the drawer after choosing a link on a phone
+        document.querySelectorAll("#sidebar .nav-link").forEach((link) =>
+            link.addEventListener("click", () => body.classList.remove("sidebar-open"))
+        );
+    }
+
+    /* ---------- User menu ---------- */
+
+    function setupUserMenu() {
+        const button = $("#userBtn");
+        const menu = $("#userMenu");
+        if (!button || !menu) return;
+
+        function close() {
+            menu.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+        }
+
+        button.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const open = menu.hidden;
+            menu.hidden = !open;
+            button.setAttribute("aria-expanded", String(open));
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!menu.hidden && !menu.contains(event.target)) close();
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                close();
+                document.body.classList.remove("sidebar-open");
+            }
+        });
+    }
+
+    function logout() {
+        try {
+            localStorage.removeItem(USER_KEY);
+            // TODO (backend): also tell the server to end the session / clear the token
+        } catch (error) { /* ignore */ }
+        window.location.href = SIGNIN_PAGE;
+    }
+
+    /* ---------- Search box (Ctrl + K) ---------- */
+
+    function setupSearch() {
+        const input = $("#searchInput");
+        if (!input) return;
+
+        // Ctrl + K (or Cmd + K on Mac) jumps to the search box
+        document.addEventListener("keydown", (event) => {
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+                event.preventDefault();
+                input.focus();
+                input.select();
+            }
+        });
+
+        input.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                input.value = "";
+                input.dispatchEvent(new Event("input")); // lets a page's own filter reset
+                input.blur();
+            }
+
+            // On pages marked <body data-search-nav>, Enter searches your history
+            if (event.key === "Enter" && "searchNav" in document.body.dataset && input.value.trim()) {
+                window.location.href = `${HISTORY_PAGE}?q=${encodeURIComponent(input.value.trim())}`;
+            }
+        });
+    }
+
+    /* ---------- Start ---------- */
+
+    function init() {
+        renderUser();
+        setupSidebar();
+        setupUserMenu();
+        setupSearch();
+
+        $("#themeToggle")?.addEventListener("click", toggleTheme);
+        $("#menuTheme")?.addEventListener("click", toggleTheme);
+        $("#logoutBtn")?.addEventListener("click", logout);
+        $("#menuLogout")?.addEventListener("click", logout);
+
+        $("#bellBtn")?.addEventListener("click", (event) => {
+            event.currentTarget.classList.remove("has-unread");
+            showToast("You're all caught up.");
+        });
+    }
+
+    // Pages use these through window.VeriSight
+    window.VeriSight = { $, el, showToast, getUser, getFirstName, getInitial, prefersReducedMotion };
+
+    document.addEventListener("DOMContentLoaded", init);
+})();
