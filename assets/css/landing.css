@@ -193,3 +193,62 @@
         .pill { opacity: 1; scale: 1; } .checks i { opacity: 1; scale: 1; } .scan { display: none; }
     }
 }
+/* Hidden on mobile, visible on desktop */
+.d-only { display: none; }
+@media (min-width: 900px) {
+  .d-only { display: inline-flex; }
+}
+
+/* Mobile header cleanup */
+@media (max-width: 899px) {
+  .logo img { width: 36px; height: 36px; }
+  .logo span { font-size: 1.15rem; white-space: nowrap; }
+  .actions { gap: 8px; }
+  .btn { white-space: nowrap; }
+}
+/* ===== Header: Get Started button ===== */
+
+/* Mobile first: small and compact */
+.actions .get-started {
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  line-height: 1;
+  min-height: 38px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.actions .get-started i {
+  display: none; /* hide the arrow on mobile to save space */
+}
+
+/* Mobile header: stop the logo text being covered */
+.logo { gap: 8px; flex-shrink: 1; min-width: 0; }
+.logo img { width: 34px; height: 34px; }
+.logo span { font-size: 1.1rem; white-space: nowrap; }
+.actions { gap: 8px; flex-shrink: 0; }
+.actions .icon-btn { width: 38px; height: 38px; }
+
+/* Tablet and up: slightly bigger */
+@media (min-width: 600px) {
+  .actions .get-started {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    min-height: 42px;
+  }
+  .actions .get-started i { display: inline-block; }
+}
+
+/* Desktop: bigger and more prominent */
+@media (min-width: 900px) {
+  .logo img { width: 46px; height: 46px; }
+  .logo span { font-size: 1.4rem; }
+  .actions { gap: 12px; }
+  .actions .get-started {
+    padding: 13px 28px;
+    font-size: 1rem;
+    min-height: 48px;
+  }
+}
