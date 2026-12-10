@@ -6,6 +6,26 @@
    BACKEND LATER: everything marked "DEMO DATA" below is where
    your API results will go. The rest of the file stays the same.
    ========================================================= */
+   const API_URL = "http://localhost:5000/api";
+   async function loadDashboard() {
+    try {
+
+        const token = localStorage.getItem("token");
+
+        const response = await fetch(`${API_URL}/dashboard`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        console.log(data);
+
+    } catch (err) {
+        console.error(err);
+    }
+}
 
 (() => {
     "use strict";
@@ -355,6 +375,7 @@
     /* =====================================================
        8. START
        ===================================================== */
+       loadDashboard();
 
     document.addEventListener("DOMContentLoaded", () => {
         renderUser();

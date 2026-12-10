@@ -30,7 +30,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (data.success) {
                 localStorage.setItem("token", data.token);
-                localStorage.setItem("user", JSON.stringify(data.user));
+                localStorage.setItem(
+    "verisight_user",
+    JSON.stringify({
+        fullName: data.user.fullname,
+        email: data.user.email,
+        avatarUrl: ""
+    })
+);
 
                 alert("Login successful!");
 

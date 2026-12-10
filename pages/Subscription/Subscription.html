@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription | VeriSight AI</title>
+
+    <!-- Apply the saved theme before the page paints (no flash) -->
+    <script>
+        try {
+            document.documentElement.dataset.theme =
+                localStorage.getItem("verisight_theme") === "light" ? "light" : "dark";
+        } catch (e) { /* storage blocked: stay dark */ }
+    </script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS: shared shell (sidebar, top bar, buttons) + this page -->
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/subscription.css">
+</head>
+
+<body data-plan="free">
+
+<div class="app">
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ===================================== -->
+    <!-- SIDEBAR (same on every page) -->
+    <!-- ===================================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+
+        <a href="../dashboard/dashboard.html" class="brand" aria-label="VeriSight AI dashboard">
+            <img src="../../assets/images/verisight-dark.png" alt="">
+            <span>VeriSight AI</span>
+        </a>
+
+        <nav class="nav">
+            <a href="../dashboard/dashboard.html" class="nav-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="../analyzer/analyzer.html" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i> Analyze</a>
+            <a href="../history/history.html" class="nav-link"><i class="fa-regular fa-clock"></i> History</a>
+
+            <a href="subscription.html" class="nav-link active" aria-current="page"><i class="fa-regular fa-gem"></i> Subscription</a>
+        </nav>
+
+        <div class="nav-divider"></div>
+
+        <nav class="nav">
+            <a href="../settings/settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="../support/support.html" class="nav-link"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
+        </nav>
+
+        <div class="side-upgrade">
+            <div class="crown"><i class="fa-solid fa-crown"></i></div>
+            <h3>Go Premium</h3>
+            <p>Unlock video &amp; document detection, higher limits, and advanced AI features.</p>
+            <button type="button" class="btn btn-white" id="sideUpgradeBtn">Upgrade Now <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <button type="button" class="nav-link logout" id="logoutBtn">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </button>
+
+    </aside>
+
+    <!-- ===================================== -->
+    <!-- MAIN AREA -->
+    <!-- ===================================== -->
+    <div class="main">
+
+        <!-- TOP BAR (same on every page) -->
+        <header class="topbar">
+
+            <button type="button" class="icon-btn" id="menuBtn" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            
+
+            <div class="topbar-right">
+
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between dark and light theme">
+                    <i class="fa-solid fa-sun"></i>
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button type="button" class="icon-btn bell has-unread" id="bellBtn" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="user">
+                    <button type="button" class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
+                        <span class="avatar" id="topAvatar" aria-hidden="true">D</span>
+                        <span class="user-text">
+                            <span class="user-name" id="topUserName">Daniel</span>
+                            <small id="topUserPlan">Free Plan</small>
+                        </span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="user-menu" id="userMenu" hidden>
+                        <div class="user-menu-head">
+                            <strong id="menuFullName">Daniel Okafor</strong>
+                            <small id="menuEmail"></small>
+                        </div>
+                        <a href="../settings/settings.html#profile"><i class="fa-regular fa-user"></i> My Profile</a>
+                        <a href="../settings/settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <button type="button" id="menuTheme" class="menu-theme"><i class="fa-solid fa-circle-half-stroke"></i> Switch theme</button>
+                        <button type="button" id="menuLogout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- ===================================== -->
+        <!-- PAGE CONTENT -->
+        <!-- ===================================== -->
+        <main class="content">
+
+            <!-- Header: title + currency + billing -->
+            <section class="sub-header">
+
+                <div class="sub-title">
+                    <div class="sub-icon"><i class="fa-solid fa-crown"></i></div>
+                    <div>
+                        <h1>Subscription <span class="accent-cyan">Plans</span></h1>
+                        <p>Choose the plan that fits your needs and unlock more AI detection features.</p>
+                    </div>
+                </div>
+
+                <div class="toggles">
+
+                    <div class="seg" role="group" aria-label="Currency" id="currencyToggle">
+                        <button type="button" data-currency="NGN" aria-pressed="true"><span aria-hidden="true">&#127475;&#127468;</span> NGN (&#8358;)</button>
+                        <button type="button" data-currency="USD" aria-pressed="false"><span aria-hidden="true">&#127482;&#127480;</span> USD ($)</button>
+                    </div>
+
+                    <div class="seg seg-billing" role="group" aria-label="Billing period" id="billingToggle">
+                        <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+                        <button type="button" data-billing="yearly" aria-pressed="false">Yearly</button>
+                        <span class="save" id="saveChip">Save 17%</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Plans -->
+            <section class="plans" aria-label="Plans">
+
+                <!-- FREE -->
+                <article class="plan-card free" id="freeCard">
+
+                    <div class="plan-top">
+                        <div class="plan-icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="plan-name">
+                            <h2>Free Plan</h2>
+                            <p>Start with essential AI detection.</p>
+                        </div>
+                        <span class="current-plan only-free"><i class="fa-solid fa-circle-check"></i> Current Plan</span>
+                    </div>
+
+                    <div class="price">
+                        <div class="price-main">
+                            <b id="freePrice">&#8358;0</b><span id="freePeriod">/month</span>
+                        </div>
+                        <small id="freeAlt">$0 / month</small>
+                    </div>
+
+                    <ul class="features">
+                        <li><i class="fa-solid fa-check"></i> Image Detection <span>50 / month</span></li>
+                        <li><i class="fa-solid fa-check"></i> Audio Detection <span>50 / month</span></li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Video Detection</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Document (Text/PDF) Detection</li>
+                    </ul>
+
+                    <!-- Usage (Free users only) -->
+                    <div class="usage only-free">
+                        <div class="usage-head">
+                            <span>Your Free Plan Usage</span>
+                            <strong id="usageText">0 / 50</strong>
+                        </div>
+                        <div class="progress" role="progressbar" aria-label="Free plan usage" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" id="usageBar">
+                            <div class="progress-bar" id="usageFill"></div>
+                        </div>
+                        <small id="usageNote">Image &amp; Audio analyses (50 total per month)</small>
+                    </div>
+
+                    <button type="button" class="plan-btn current-btn only-free" disabled>Current Plan</button>
+                    <button type="button" class="plan-btn ghost-btn only-premium" id="switchFreeBtn">Switch to Free</button>
+
+                </article>
+
+                <!-- PREMIUM -->
+                <article class="plan-card premium" id="premiumCard">
+
+                    <div class="popular-badge only-free"><i class="fa-solid fa-star"></i> Most Popular</div>
+
+                    <div class="plan-top">
+                        <div class="plan-icon premium-icon"><i class="fa-solid fa-crown"></i></div>
+                        <div class="plan-name">
+                            <h2>Premium Plan</h2>
+                            <p>Unlock full access to every AI detection feature.</p>
+                        </div>
+                        <span class="current-plan only-premium"><i class="fa-solid fa-circle-check"></i> Current Plan</span>
+                    </div>
+
+                    <div class="price">
+                        <div class="price-main">
+                            <b id="premiumPrice">&#8358;9,999</b><span id="premiumPeriod">/month</span>
+                        </div>
+                        <small id="premiumAlt">$9.99 / month</small>
+                        <small class="price-note" id="premiumNote">Billed monthly. Cancel anytime.</small>
+                    </div>
+
+                    <ul class="features">
+                        <li><i class="fa-solid fa-check"></i> Image Detection <span>Higher limit</span></li>
+                        <li><i class="fa-solid fa-check"></i> Audio Detection <span>Higher limit</span></li>
+                        <li><i class="fa-solid fa-check"></i> Video Detection <span>Unlimited</span></li>
+                        <li><i class="fa-solid fa-check"></i> Document (Text/PDF) Detection <span>Unlimited</span></li>
+                        <li><i class="fa-solid fa-check"></i> Faster Processing</li>
+                        <li><i class="fa-solid fa-check"></i> Download PDF Reports</li>
+                        <li><i class="fa-solid fa-check"></i> Full Analysis History</li>
+                        <li><i class="fa-solid fa-check"></i> Priority Support</li>
+                    </ul>
+
+                    <!-- Subscription details (Premium users only) -->
+                    <div class="sub-status only-premium" id="subStatus">
+                        <div class="sub-status-row">
+                            <span id="subStatusLabel">Renews on</span>
+                            <strong id="subStatusDate">&mdash;</strong>
+                        </div>
+                        <div class="sub-status-row">
+                            <span>Billing</span>
+                            <strong id="subStatusBilling">&mdash;</strong>
+                        </div>
+                    </div>
+
+                    <button type="button" class="plan-btn upgrade-btn only-free" id="upgradeBtn">
+                        Upgrade to Premium <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button type="button" class="plan-btn ghost-btn only-premium" id="cancelSubBtn">Cancel subscription</button>
+                    <button type="button" class="plan-btn upgrade-btn only-premium" id="resumeSubBtn" hidden>Resume subscription</button>
+
+                </article>
+
+            </section>
+
+            <!-- Why upgrade + FAQ -->
+            <section class="sub-grid">
+
+                <div class="card why-upgrade only-free">
+                    <h2>Why Upgrade to Premium?</h2>
+
+                    <div class="benefit">
+                        <span class="benefit-icon"><i class="fa-solid fa-video"></i></span>
+                        <div><h4>Detect Videos</h4><p>Analyze AI-generated or real videos with higher accuracy.</p></div>
+                    </div>
+                    <div class="benefit">
+                        <span class="benefit-icon"><i class="fa-solid fa-file-lines"></i></span>
+                        <div><h4>Analyze Documents</h4><p>Detect AI-written PDFs, DOCX, and TXT files.</p></div>
+                    </div>
+                    <div class="benefit">
+                        <span class="benefit-icon"><i class="fa-solid fa-infinity"></i></span>
+                        <div><h4>Higher Limits</h4><p>Remove the 50-analysis limit for images and audio.</p></div>
+                    </div>
+                    <div class="benefit">
+                        <span class="benefit-icon"><i class="fa-solid fa-bolt"></i></span>
+                        <div><h4>Priority Processing</h4><p>Faster AI detection with shorter waiting times.</p></div>
+                    </div>
+                </div>
+
+                <div class="card faq" id="faq">
+                    <h2>Frequently Asked Questions</h2>
+
+                    <details open>
+                        <summary>What's the difference between Free and Premium?</summary>
+                        <p>Free users can analyze Images and Audio (50 analyses monthly). Premium users also unlock Video and Document detection, higher limits, PDF reports, and priority processing.</p>
+                    </details>
+                    <details>
+                        <summary>How does the 50 limit work?</summary>
+                        <p>Every Image or Audio analysis counts as one scan. After 50 scans, you'll need Premium or wait for your monthly reset.</p>
+                    </details>
+                    <details>
+                        <summary>Can I cancel anytime?</summary>
+                        <p>Yes. Your subscription can be cancelled whenever you want.</p>
+                    </details>
+                    <details>
+                        <summary>Do you support yearly billing?</summary>
+                        <p>Yes. Yearly billing saves approximately 17% compared to paying monthly.</p>
+                    </details>
+                </div>
+
+            </section>
+
+            <!-- Feature comparison -->
+            <section class="card comparison">
+
+                <h2>Feature Comparison</h2>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Feature</th>
+                                <th scope="col">Free Plan</th>
+                                <th scope="col" class="col-premium">Premium Plan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Image Detection</th>
+                                <td><span class="yes"><i class="fa-solid fa-check"></i> 50 / month</span></td>
+                                <td class="col-premium"><span class="yes"><i class="fa-solid fa-check"></i> Higher limit</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Audio Detection</th>
+                                <td><span class="yes"><i class="fa-solid fa-check"></i> 50 / month</span></td>
+                                <td class="col-premium"><span class="yes"><i class="fa-solid fa-check"></i> Higher limit</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Video Detection</th>
+                                <td><span class="no"><i class="fa-solid fa-xmark"></i><span class="sr-only">Not included</span></span></td>
+                                <td class="col-premium"><span class="yes"><i class="fa-solid fa-check"></i> Unlimited</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Document Detection</th>
+                                <td><span class="no"><i class="fa-solid fa-xmark"></i><span class="sr-only">Not included</span></span></td>
+                                <td class="col-premium"><span class="yes"><i class="fa-solid fa-check"></i> Unlimited</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Download PDF Reports</th>
+                                <td><span class="no"><i class="fa-solid fa-xmark"></i><span class="sr-only">Not included</span></span></td>
+                                <td class="col-premium"><span class="yes"><i class="fa-solid fa-check"></i><span class="sr-only">Included</span></span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Analysis History</th>
+                                <td>30 Days</td>
+                                <td class="col-premium">Unlimited</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Priority Processing</th>
+                                <td><span class="no"><i class="fa-solid fa-xmark"></i><span class="sr-only">Not included</span></span></td>
+                                <td class="col-premium"><span class="yes"><i class="fa-solid fa-check"></i><span class="sr-only">Included</span></span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Support</th>
+                                <td>Standard</td>
+                                <td class="col-premium">Priority Support</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Bottom call to action -->
+            <section class="premium-banner only-free">
+                <div>
+                    <h2>Unlock the Full Power of VeriSight AI</h2>
+                    <p>Analyze videos, documents, and more with Premium.</p>
+                </div>
+                <button type="button" class="btn btn-white" id="bannerUpgradeBtn">Upgrade Now <i class="fa-solid fa-arrow-right"></i></button>
+            </section>
+
+        </main>
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- CHECKOUT (demo: no real payment yet) -->
+<!-- ===================================== -->
+<dialog class="modal" id="checkoutDialog" aria-labelledby="checkoutTitle">
+
+    <button type="button" class="modal-close" id="checkoutClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+
+    <!-- Step 1: order + payment method -->
+    <div class="modal-body" id="checkoutView">
+
+        <h2 id="checkoutTitle">Upgrade to Premium</h2>
+
+        <dl class="summary">
+            <div><dt>Plan</dt><dd>Premium</dd></div>
+            <div><dt>Billing</dt><dd id="sumBilling">Monthly</dd></div>
+            <div><dt>Price</dt><dd id="sumPrice">&mdash;</dd></div>
+            <div id="sumSaveRow" hidden><dt>You save</dt><dd class="good" id="sumSave">&mdash;</dd></div>
+            <div class="total"><dt>Total today</dt><dd id="sumTotal">&mdash;</dd></div>
+        </dl>
+
+        <fieldset class="methods">
+            <legend>Payment method</legend>
+            <div id="methodList"></div>
+        </fieldset>
+
+        <label class="terms">
+            <input type="checkbox" id="agreeTerms">
+            <span class="box"></span>
+            <span>I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a></span>
+        </label>
+        <p class="form-error" id="checkoutError" role="alert"></p>
+
+        <button type="button" class="btn btn-primary btn-block" id="payBtn">
+            <span class="btn-label"><i class="fa-solid fa-lock"></i> <span id="payLabel">Pay</span></span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+
+        <p class="demo-note"><i class="fa-solid fa-circle-info"></i> Demo only. No real payment is taken yet.</p>
+
+    </div>
+
+    <!-- Step 2: success -->
+    <div class="modal-body" id="checkoutDone" hidden>
+        <div class="done-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <h2>You're Premium!</h2>
+        <p class="modal-sub" id="doneText">Video and document detection are now unlocked.</p>
+        <div class="modal-actions">
+            <a href="../analyze/analyze.html" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Start Analyzing</a>
+            <button type="button" class="btn btn-ghost" id="doneClose">Close</button>
+        </div>
+    </div>
+
+</dialog>
+
+<!-- ===================================== -->
+<!-- CANCEL / SWITCH TO FREE -->
+<!-- ===================================== -->
+<dialog class="modal" id="cancelDialog" aria-labelledby="cancelTitle">
+    <div class="modal-body">
+        <div class="warn-icon"><i class="fa-regular fa-circle-xmark"></i></div>
+        <h2 id="cancelTitle">Cancel Premium?</h2>
+        <p class="modal-sub" id="cancelText">You'll keep Premium until the end of your billing period. After that you'll move to the Free plan.</p>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="cancelKeep">Keep Premium</button>
+            <button type="button" class="btn btn-danger" id="cancelConfirm">Cancel subscription</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- Toast message (filled by JS) -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../assets/js/app-shell.js"></script>
+<script src="../../assets/js/subscription.js"></script>
+
+</body>
+</html>

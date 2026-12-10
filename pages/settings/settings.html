@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | VeriSight AI</title>
+
+    <!-- Apply the saved theme before the page paints (no flash) -->
+    <script>
+        try {
+            var t = localStorage.getItem("verisight_theme");
+            if (t === "system") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+        } catch (e) { /* storage blocked: stay dark */ }
+    </script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS: shared shell (sidebar, top bar, buttons) + this page -->
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/settings.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ===================================== -->
+    <!-- SIDEBAR (same on every page) -->
+    <!-- ===================================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+
+        <a href="../dashboard/dashboard.html" class="brand" aria-label="VeriSight AI dashboard">
+            <img src="../../assets/images/verisight-dark.png" alt="">
+            <span>VeriSight AI</span>
+        </a>
+
+        <nav class="nav">
+            <a href="../dashboard/dashboard.html" class="nav-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="../analyze/analyze.html" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i> Analyze</a>
+            <a href="../history/history.html" class="nav-link"><i class="fa-regular fa-clock"></i> History</a>
+           
+            <a href="../subscription/subscription.html" class="nav-link"><i class="fa-regular fa-gem"></i> Subscription</a>
+        </nav>
+
+        <div class="nav-divider"></div>
+
+        <nav class="nav">
+            <a href="settings.html" class="nav-link active" aria-current="page"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="../help/help.html" class="nav-link"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
+        </nav>
+
+        <div class="side-upgrade">
+            <div class="crown"><i class="fa-solid fa-crown"></i></div>
+            <h3>Go Premium</h3>
+            <p>Unlock video &amp; document detection, higher limits, and advanced AI features.</p>
+            <a href="../subscription/subscription.html" class="btn btn-white">Upgrade Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <button type="button" class="nav-link logout" id="logoutBtn">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </button>
+
+    </aside>
+
+    <!-- ===================================== -->
+    <!-- MAIN AREA -->
+    <!-- ===================================== -->
+    <div class="main">
+
+        <!-- TOP BAR (same on every page) -->
+        <header class="topbar">
+
+            <button type="button" class="icon-btn" id="menuBtn" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+
+            <div class="topbar-right">
+
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between dark and light theme">
+                    <i class="fa-solid fa-sun"></i>
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button type="button" class="icon-btn bell has-unread" id="bellBtn" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="user">
+                    <button type="button" class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
+                        <span class="avatar" id="topAvatar" aria-hidden="true">D</span>
+                        <span class="user-text">
+                            <span class="user-name" id="topUserName">Daniel</span>
+                            <small id="topUserPlan">Free Plan</small>
+                        </span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="user-menu" id="userMenu" hidden>
+                        <div class="user-menu-head">
+                            <strong id="menuFullName">Daniel Okafor</strong>
+                            <small id="menuEmail"></small>
+                        </div>
+                        <a href="settings.html#profile"><i class="fa-regular fa-user"></i> My Profile</a>
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <button type="button" id="menuTheme" class="menu-theme"><i class="fa-solid fa-circle-half-stroke"></i> Switch theme</button>
+                        <button type="button" id="menuLogout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- ===================================== -->
+        <!-- PAGE CONTENT -->
+        <!-- ===================================== -->
+        <main class="content">
+
+            <section class="settings-heading">
+                <h1>Settings</h1>
+                <p>Manage your account, security, preferences and more.</p>
+            </section>
+
+            <div class="settings-layout">
+
+                <!-- Left menu: jumps to a section -->
+                <nav class="settings-menu" id="settingsMenu" aria-label="Settings sections">
+                    <a href="#profile" class="menu-item active" data-section="profile">
+                        <span class="menu-icon"><i class="fa-regular fa-user"></i></span>
+                        <span class="menu-text"><b>Profile</b><small>Update your personal information</small></span>
+                    </a>
+                    <a href="#security" class="menu-item" data-section="security">
+                        <span class="menu-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                        <span class="menu-text"><b>Security</b><small>Password, 2FA, and active sessions</small></span>
+                    </a>
+                    <a href="#appearance" class="menu-item" data-section="appearance">
+                        <span class="menu-icon"><i class="fa-regular fa-moon"></i></span>
+                        <span class="menu-text"><b>Appearance</b><small>Theme and display preferences</small></span>
+                    </a>
+                    <a href="#notifications" class="menu-item" data-section="notifications">
+                        <span class="menu-icon"><i class="fa-regular fa-bell"></i></span>
+                        <span class="menu-text"><b>Notifications</b><small>Manage your notification preferences</small></span>
+                    </a>
+                    <a href="#subscription" class="menu-item" data-section="subscription">
+                        <span class="menu-icon"><i class="fa-regular fa-gem"></i></span>
+                        <span class="menu-text"><b>Subscription</b><small>View and manage your plan</small></span>
+                    </a>
+                    <a href="#language" class="menu-item" data-section="language">
+                        <span class="menu-icon"><i class="fa-solid fa-globe"></i></span>
+                        <span class="menu-text"><b>Language &amp; Region</b><small>Language, time zone, and format</small></span>
+                    </a>
+                    <a href="#privacy" class="menu-item" data-section="privacy">
+                        <span class="menu-icon"><i class="fa-solid fa-database"></i></span>
+                        <span class="menu-text"><b>Data &amp; Privacy</b><small>Manage your data and privacy</small></span>
+                    </a>
+                    <a href="#about" class="menu-item" data-section="about">
+                        <span class="menu-icon"><i class="fa-solid fa-circle-info"></i></span>
+                        <span class="menu-text"><b>App Information</b><small>Version, policies, and support</small></span>
+                    </a>
+                </nav>
+
+                <!-- Right: the sections -->
+                <div class="settings-panels" id="settingsPanels">
+
+                    <!-- ============ PROFILE ============ -->
+                    <section class="settings-card" id="profile" data-title="Profile" data-keywords="profile name username email phone avatar photo picture country account">
+
+                        <header class="card-head">
+                            <div class="card-icon"><i class="fa-regular fa-user"></i></div>
+                            <div><h2>Profile Settings</h2><p>Update your personal information and profile.</p></div>
+                        </header>
+
+                        <form id="profileForm" novalidate>
+
+                            <div class="profile-layout">
+
+                                <div class="avatar-block">
+                                    <div class="large-avatar" id="profileAvatar">D</div>
+                                    <button type="button" class="camera-btn" id="cameraBtn" aria-label="Change profile picture" title="Change profile picture">
+                                        <i class="fa-solid fa-camera"></i>
+                                    </button>
+                                    <input type="file" id="profileImage" accept="image/png,image/jpeg,image/webp" hidden>
+                                    <button type="button" class="link-btn" id="removeAvatar" hidden>Remove photo</button>
+                                </div>
+
+                                <div class="fields">
+
+                                    <div class="form-group">
+                                        <label for="fullName">Full Name</label>
+                                        <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="name" maxlength="80">
+                                        <small class="field-error" data-for="fullName"></small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="username">Username</label>
+                                        <input type="text" id="username" placeholder="Choose a username" autocomplete="username" maxlength="20">
+                                        <small class="field-error" data-for="username"></small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="email">Email Address</label>
+                                        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" maxlength="120">
+                                        <small class="field-error" data-for="email"></small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number</label>
+                                        <input type="tel" id="phone" placeholder="+234 000 000 0000" autocomplete="tel" maxlength="24">
+                                        <small class="field-error" data-for="phone"></small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="country">Country</label>
+                                        <div class="select-wrap">
+                                            <select id="country">
+                                                <option value="">Select your country</option>
+                                                <option>Nigeria</option>
+                                                <option>Ghana</option>
+                                                <option>Kenya</option>
+                                                <option>South Africa</option>
+                                                <option>United Kingdom</option>
+                                                <option>United States</option>
+                                                <option>Canada</option>
+                                                <option>Other</option>
+                                            </select>
+                                            <i class="fa-solid fa-chevron-down"></i>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-actions">
+                                <span class="dirty-note" id="dirtyNote" hidden><i class="fa-solid fa-circle-exclamation"></i> You have unsaved changes</span>
+                                <button type="button" class="btn btn-ghost" id="cancelProfile">Cancel</button>
+                                <button type="submit" class="btn btn-primary" id="saveProfile" disabled><i class="fa-solid fa-check"></i> Save Changes</button>
+                            </div>
+
+                        </form>
+
+                    </section>
+
+                    <!-- ============ SECURITY ============ -->
+                    <section class="settings-card" id="security" data-title="Security" data-keywords="security password 2fa two-factor authentication sessions login logout devices">
+
+                        <header class="card-head">
+                            <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div><h2>Security</h2><p>Keep your account safe and secure.</p></div>
+                        </header>
+
+                        <div class="row-item">
+                            <span class="row-icon"><i class="fa-solid fa-key"></i></span>
+                            <div class="row-text"><h3>Change Password</h3><p>Update your password regularly for better security.</p></div>
+                            <button type="button" class="btn btn-outline" id="changePasswordBtn">Change</button>
+                        </div>
+
+                        <div class="row-item">
+                            <span class="row-icon"><i class="fa-solid fa-mobile-screen"></i></span>
+                            <div class="row-text"><h3>Two-Factor Authentication (2FA) <span class="soon">Coming soon</span></h3><p>Add an extra layer of security to your account.</p></div>
+                            <label class="switch is-disabled">
+                                <input type="checkbox" role="switch" aria-label="Two-factor authentication (coming soon)" disabled>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="row-item">
+                            <span class="row-icon"><i class="fa-solid fa-laptop"></i></span>
+                            <div class="row-text"><h3>Login Sessions</h3><p>See where your account is currently logged in.</p></div>
+                            <button type="button" class="btn btn-outline" id="viewSessionsBtn">View Sessions</button>
+                        </div>
+
+                        <div class="row-item">
+                            <span class="row-icon"><i class="fa-solid fa-arrow-right-from-bracket"></i></span>
+                            <div class="row-text"><h3>Logout From All Devices</h3><p>Sign out of your account on all devices.</p></div>
+                            <button type="button" class="btn btn-outline btn-danger-outline" id="logoutAllBtn">Logout All</button>
+                        </div>
+
+                    </section>
+
+                    <!-- ============ APPEARANCE ============ -->
+                    <section class="settings-card" id="appearance" data-title="Appearance" data-keywords="appearance theme dark light system display mode">
+
+                        <header class="card-head">
+                            <div class="card-icon"><i class="fa-regular fa-moon"></i></div>
+                            <div><h2>Appearance</h2><p>Choose how VeriSight looks on your screen.</p></div>
+                        </header>
+
+                        <div class="theme-options" role="group" aria-label="Theme">
+
+                            <button type="button" class="theme-option" data-choice="dark" aria-pressed="false">
+                                <span class="theme-preview dark"><i></i><i></i><i></i></span>
+                                <span class="theme-label"><i class="fa-solid fa-moon"></i> Dark</span>
+                                <i class="fa-solid fa-circle-check selected-check"></i>
+                            </button>
+
+                            <button type="button" class="theme-option" data-choice="light" aria-pressed="false">
+                                <span class="theme-preview light"><i></i><i></i><i></i></span>
+                                <span class="theme-label"><i class="fa-solid fa-sun"></i> Light</span>
+                                <i class="fa-solid fa-circle-check selected-check"></i>
+                            </button>
+
+                            <button type="button" class="theme-option" data-choice="system" aria-pressed="false">
+                                <span class="theme-preview system"><i></i><i></i><i></i></span>
+                                <span class="theme-label"><i class="fa-solid fa-desktop"></i> System</span>
+                                <i class="fa-solid fa-circle-check selected-check"></i>
+                            </button>
+
+                        </div>
+
+                        <p class="hint">System follows your device and changes with it, even while the app is open.</p>
+
+                    </section>
+
+                    <!-- ============ NOTIFICATIONS ============ -->
+                    <section class="settings-card" id="notifications" data-title="Notifications" data-keywords="notifications email alerts scan completed security product updates">
+
+                        <header class="card-head">
+                            <div class="card-icon"><i class="fa-regular fa-bell"></i></div>
+                            <div><h2>Notifications</h2><p>Manage your notification preferences.</p></div>
+                        </header>
+
+                        <div class="row-item">
+                            <span class="row-icon"><i class="fa-regular fa-envelope"></i></span>
+                            <div class="row-text"><h3 id="n-email">Email Alerts</h3><p>Receive important updates through email.</p></div>
+                            <label class="switch"><input type="checkbox" role="switch" data-notify="email" aria-labelledby="n-email"><span class="slider"></span></label>
+                        </div>
+
+                        <div class="row-item">
+                            <span class="row-icon"><i class="fa-solid fa-layer-group"></i></span>
+                            <div class="row-text"><h3 id="n-scan">Scan Completed</h3><p>Get notified when an analysis is complete.</p></div>
+                            <label class="switch"><input type="checkbox" role="switch" data-notify="scanComplete" aria-labelledby="n-scan"><span class="slider"></span></label>
+                        </div>
+
+                        <div class="row-item">
+                            <span class="row-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                            <div class="row-text"><h3 id="n-security">Security Alerts</h3><p>Receive important account security alerts.</p></div>
+                            <label class="switch"><input type="checkbox" role="switch" data-notify="security" aria-labelledby="n-security"><span class="slider"></span></label>
+                        </div>
+
+                        <div class="row-item">
+                            <span class="row-icon"><i class="fa-solid fa-bullhorn"></i></span>
+                            <div class="row-text"><h3 id="n-product">Product Updates</h3><p>Stay informed about new features.</p></div>
+                            <label class="switch"><input type="checkbox" role="switch" data-notify="product" aria-labelledby="n-product"><span class="slider"></span></label>
+                        </div>
+
+                    </section>
+
+                    <!-- ============ SUBSCRIPTION ============ -->
+                    <section class="settings-card" id="subscription" data-title="Subscription" data-keywords="subscription plan premium free usage scans upgrade billing">
+
+                        <header class="card-head">
+                            <div class="card-icon"><i class="fa-regular fa-gem"></i></div>
+                            <div><h2>Subscription</h2><p>Manage your plan and usage.</p></div>
+                        </header>
+
+                        <div class="plan-box">
+
+                            <div class="plan-top">
+                                <span class="plan-badge" id="planBadge">Free Plan</span>
+                                <strong id="scanUsage">0 / 50 scans</strong>
+                            </div>
+
+                            <div class="usage-track" id="usageTrack" role="progressbar" aria-label="Scans used this month" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0">
+                                <div class="usage-fill" id="usageFill"></div>
+                            </div>
+
+                            <div class="plan-feature"><i class="fa-regular fa-image"></i><span>Image Scans</span><strong id="featImage">50 / month</strong></div>
+                            <div class="plan-feature"><i class="fa-solid fa-wave-square"></i><span>Audio Scans</span><strong id="featAudio">50 / month</strong></div>
+                            <div class="plan-feature"><i class="fa-solid fa-video"></i><span>Video Scans</span><strong id="featVideo"><span class="premium-tag">Premium</span></strong></div>
+                            <div class="plan-feature"><i class="fa-regular fa-file-lines"></i><span>Document Scans</span><strong id="featDoc"><span class="premium-tag">Premium</span></strong></div>
+
+                        </div>
+
+                        <a href="../subscription/subscription.html" class="btn btn-primary btn-wide" id="planLink">
+                            <span id="planLinkText">Upgrade to Premium</span> <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </section>
+
+                    <!-- ============ LANGUAGE AND REGION ============ -->
+                    <section class="settings-card" id="language" data-title="Language &amp; Region" data-keywords="language region time zone timezone date format english">
+
+                        <header class="card-head">
+                            <div class="card-icon"><i class="fa-solid fa-globe"></i></div>
+                            <div><h2>Language &amp; Region</h2><p>Set your language, time zone and date format.</p></div>
+                        </header>
+
+                        <div class="pref-row">
+                            <label for="languageSelect"><i class="fa-solid fa-language"></i> Language</label>
+                            <div class="select-wrap">
+                                <select id="languageSelect">
+                                    <option value="en">English (US)</option>
+                                    <option value="en-gb">English (UK)</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                        </div>
+
+                        <div class="pref-row">
+                            <label for="timezone"><i class="fa-regular fa-clock"></i> Time Zone</label>
+                            <div class="select-wrap">
+                                <select id="timezone"></select>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                        </div>
+
+                        <div class="pref-row">
+                            <label for="dateFormat"><i class="fa-regular fa-calendar"></i> Date Format</label>
+                            <div class="select-wrap">
+                                <select id="dateFormat">
+                                    <option value="auto">Automatic</option>
+                                    <option value="DD/MM/YYYY">DD / MM / YYYY</option>
+                                    <option value="MM/DD/YYYY">MM / DD / YYYY</option>
+                                    <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                        </div>
+
+                        <p class="preview-line">
+                            <i class="fa-regular fa-eye"></i>
+                            Today looks like <b id="datePreview">&mdash;</b> &nbsp;&bull;&nbsp; Time there: <b id="timePreview">&mdash;</b>
+                        </p>
+                        <p class="hint">Dates across History and Subscription follow these choices. More languages are coming soon.</p>
+
+                    </section>
+
+                    <!-- ============ DATA AND PRIVACY ============ -->
+                    <section class="settings-card" id="privacy" data-title="Data &amp; Privacy" data-keywords="data privacy download export clear history delete account">
+
+                        <header class="card-head">
+                            <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+                            <div><h2>Data &amp; Privacy</h2><p>Manage your data and privacy.</p></div>
+                        </header>
+
+                        <button type="button" class="privacy-btn" id="downloadDataBtn">
+                            <span class="row-icon"><i class="fa-solid fa-download"></i></span>
+                            <span class="row-text"><b>Download My Data</b><small>Get a copy of your profile, settings and analyses.</small></span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                        <button type="button" class="privacy-btn" id="clearHistoryBtn">
+                            <span class="row-icon"><i class="fa-regular fa-trash-can"></i></span>
+                            <span class="row-text"><b>Clear Scan History</b><small>Remove every analysis from your History page.</small></span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                        <button type="button" class="privacy-btn is-danger" id="deleteAccountBtn">
+                            <span class="row-icon"><i class="fa-solid fa-user-xmark"></i></span>
+                            <span class="row-text"><b>Delete Account</b><small>Permanently delete your account and data.</small></span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </section>
+
+                    <!-- ============ APP INFORMATION ============ -->
+                    <section class="settings-card" id="about" data-title="App Information" data-keywords="app information about version privacy policy terms conditions support contact help">
+
+                        <header class="card-head">
+                            <div class="card-icon"><i class="fa-solid fa-circle-info"></i></div>
+                            <div><h2>App Information</h2><p>About VeriSight AI.</p></div>
+                        </header>
+
+                        <div class="about-layout">
+
+                            <div class="app-brand">
+                                <div class="app-shield"><i class="fa-solid fa-shield-halved"></i></div>
+                                <h3>VeriSight AI</h3>
+                                <p id="appVersion">Version 1.0.0</p>
+                            </div>
+
+                            <div class="app-links">
+                                <a href="#" class="app-link"><i class="fa-regular fa-file-lines"></i> Privacy Policy <i class="fa-solid fa-chevron-right"></i></a>
+                                <a href="#" class="app-link"><i class="fa-solid fa-scale-balanced"></i> Terms &amp; Conditions <i class="fa-solid fa-chevron-right"></i></a>
+                                <a href="../help/help.html" class="app-link"><i class="fa-solid fa-headset"></i> Contact Support <i class="fa-solid fa-chevron-right"></i></a>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Shown when a search matches nothing -->
+                    <div class="no-settings" id="noSettings" hidden>
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <h2>No settings found</h2>
+                        <p>Try a different word, like "password", "theme" or "email".</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer class="settings-footer">
+                <p>&copy; <span id="footYear">2026</span> VeriSight AI. All rights reserved.</p>
+                <span>Built for digital trust.</span>
+            </footer>
+
+        </main>
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- DIALOGS -->
+<!-- ===================================== -->
+
+<!-- Change password -->
+<dialog class="modal" id="passwordDialog" aria-labelledby="pwTitle">
+    <button type="button" class="modal-close" id="pwClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <form class="modal-body" id="passwordForm" novalidate>
+        <h2 id="pwTitle">Change Password</h2>
+        <p class="modal-sub">Enter your current password, then choose a new one.</p>
+
+        <div class="form-group">
+            <label for="pwCurrent">Current password</label>
+            <div class="pw-field">
+                <input type="password" id="pwCurrent" autocomplete="current-password">
+                <button type="button" class="pw-toggle" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <small class="field-error" data-for="pwCurrent"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="pwNew">New password</label>
+            <div class="pw-field">
+                <input type="password" id="pwNew" autocomplete="new-password">
+                <button type="button" class="pw-toggle" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <div class="strength-row" aria-hidden="true">
+                <div class="strength" id="pwStrength" data-level="0"><span></span><span></span><span></span><span></span></div>
+                <small id="pwStrengthText"></small>
+            </div>
+            <small class="field-error" data-for="pwNew"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="pwConfirm">Confirm new password</label>
+            <div class="pw-field">
+                <input type="password" id="pwConfirm" autocomplete="new-password">
+                <button type="button" class="pw-toggle" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <small class="field-error" data-for="pwConfirm"></small>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="pwCancel">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="pwSave">
+                <span class="btn-label"><i class="fa-solid fa-check"></i> Update password</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<!-- Login sessions -->
+<dialog class="modal" id="sessionsDialog" aria-labelledby="sessTitle">
+    <button type="button" class="modal-close" id="sessClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-body">
+        <h2 id="sessTitle">Login Sessions</h2>
+        <p class="modal-sub">Where your account is signed in.</p>
+
+        <ul class="sessions" id="sessionList"></ul>
+
+        <p class="hint center">Other devices will be listed here once your account is connected to the server.</p>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="sessDone">Done</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- Confirm (used for Logout All and Clear History) -->
+<dialog class="modal" id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="modal-body">
+        <div class="warn-icon" id="confirmIcon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <h2 id="confirmTitle">Are you sure?</h2>
+        <p class="modal-sub" id="confirmText"></p>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="confirmNo">Cancel</button>
+            <button type="button" class="btn btn-danger" id="confirmYes">Confirm</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- Delete account (type DELETE to confirm) -->
+<dialog class="modal" id="deleteDialog" aria-labelledby="deleteTitle">
+    <div class="modal-body">
+        <div class="warn-icon"><i class="fa-solid fa-user-xmark"></i></div>
+        <h2 id="deleteTitle">Delete your account?</h2>
+        <p class="modal-sub">This permanently deletes your account, profile, settings and analyses. It can't be undone.</p>
+
+        <div class="form-group full">
+            <label for="deleteConfirmInput">Type <b>DELETE</b> to confirm</label>
+            <input type="text" id="deleteConfirmInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="deleteNo">Cancel</button>
+            <button type="button" class="btn btn-danger" id="deleteYes" disabled><i class="fa-solid fa-trash"></i> Delete account</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- Toast message (filled by JS) -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../assets/js/app-shell.js"></script>
+<script src="../../assets/js/settings.js"></script>
+
+</body>
+</html>

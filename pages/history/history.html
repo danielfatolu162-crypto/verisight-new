@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History | VeriSight AI</title>
+
+    <!-- Apply the saved theme before the page paints (no flash) -->
+    <script>
+        try {
+            document.documentElement.dataset.theme =
+                localStorage.getItem("verisight_theme") === "light" ? "light" : "dark";
+        } catch (e) { /* storage blocked: stay dark */ }
+    </script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS: shared shell (sidebar, top bar, buttons) + this page -->
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/history.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ===================================== -->
+    <!-- SIDEBAR (same on every page) -->
+    <!-- ===================================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+
+        <a href="../dashboard/dashboard.html" class="brand" aria-label="VeriSight AI dashboard">
+            <img src="../../assets/images/verisight-dark.png" alt="">
+            <span>VeriSight AI</span>
+        </a>
+
+        <nav class="nav">
+            <a href="../dashboard/dashboard.html" class="nav-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="../analyzer/analyzer.html" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i> Analyze</a>
+            <a href="history.html" class="nav-link active" aria-current="page"><i class="fa-regular fa-clock"></i> History</a>
+            <a href="../subscription/subscription.html" class="nav-link"><i class="fa-regular fa-gem"></i> Subscription</a>
+        </nav>
+
+        <div class="nav-divider"></div>
+
+        <nav class="nav">
+            <a href="../settings/settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="../support/support.html" class="nav-link"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
+        </nav>
+
+        <div class="side-upgrade">
+            <div class="crown"><i class="fa-solid fa-crown"></i></div>
+            <h3>Upgrade to Pro</h3>
+            <p>Unlock unlimited scans, detailed reports, priority processing and API access.</p>
+            <a href="../subscription/subscription.html" class="btn btn-white">Upgrade Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <button type="button" class="nav-link logout" id="logoutBtn">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </button>
+
+    </aside>
+
+    <!-- ===================================== -->
+    <!-- MAIN AREA -->
+    <!-- ===================================== -->
+    <div class="main">
+
+        <!-- TOP BAR (same on every page) -->
+        <header class="topbar">
+
+            <button type="button" class="icon-btn" id="menuBtn" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <label class="search" for="searchInput">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="searchInput" placeholder="Search your history..." autocomplete="off">
+                
+            </label>
+
+            <div class="topbar-right">
+
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between dark and light theme">
+                    <i class="fa-solid fa-sun"></i>
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button type="button" class="icon-btn bell has-unread" id="bellBtn" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="user">
+                    <button type="button" class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
+                        <span class="avatar" id="topAvatar" aria-hidden="true">D</span>
+                        <span class="user-text">
+                            <span class="user-name" id="topUserName">Daniel</span>
+                            <small id="topUserPlan">Free Plan</small>
+                        </span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="user-menu" id="userMenu" hidden>
+                        <div class="user-menu-head">
+                            <strong id="menuFullName">Daniel Okafor</strong>
+                            <small id="menuEmail"></small>
+                        </div>
+                        <a href="../settings/settings.html#profile"><i class="fa-regular fa-user"></i> My Profile</a>
+                        <a href="../settings/settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <button type="button" id="menuTheme" class="menu-theme"><i class="fa-solid fa-circle-half-stroke"></i> Switch theme</button>
+                        <button type="button" id="menuLogout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- ===================================== -->
+        <!-- PAGE CONTENT -->
+        <!-- ===================================== -->
+        <main class="content">
+
+            <!-- Page header -->
+            <section class="history-header">
+
+                <div>
+                    <h1>Analysis History</h1>
+                    <p>View and manage every AI detection you've performed.</p>
+                </div>
+
+                <div class="header-buttons">
+                    <a href="../analyze/analyze.html" class="btn btn-primary"><i class="fa-solid fa-plus"></i> New Analysis</a>
+                    <button type="button" class="btn btn-ghost" id="exportBtn"><i class="fa-solid fa-download"></i> Export</button>
+                </div>
+
+            </section>
+
+            <!-- Statistics (click a card to filter the list) -->
+            <section class="stats-grid" id="statsGrid" aria-label="Your totals">
+
+                <button type="button" class="h-stat blue" data-result="all" aria-pressed="true">
+                    <span class="h-icon blue"><i class="fa-solid fa-file-lines"></i></span>
+                    <span class="h-text"><b id="statTotal">0</b><small>Total Analyses</small></span>
+                </button>
+
+                <button type="button" class="h-stat red" data-result="ai" aria-pressed="false">
+                    <span class="h-icon red"><i class="fa-solid fa-robot"></i></span>
+                    <span class="h-text"><b id="statAi">0</b><small>AI Generated</small></span>
+                </button>
+
+                <button type="button" class="h-stat green" data-result="human" aria-pressed="false">
+                    <span class="h-icon green"><i class="fa-solid fa-user"></i></span>
+                    <span class="h-text"><b id="statHuman">0</b><small>Human</small></span>
+                </button>
+
+                <div class="h-stat purple">
+                    <span class="h-icon purple"><i class="fa-solid fa-chart-line"></i></span>
+                    <span class="h-text"><b id="statAccuracy">0%</b><small>Accuracy</small></span>
+                </div>
+
+            </section>
+
+            <!-- Filter bar -->
+            <section class="filter-bar" id="filterBar" aria-label="Filter your history">
+
+                <label class="filter-search" for="filterSearch">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="filterSearch" placeholder="Search filename..." autocomplete="off">
+                </label>
+
+                <div class="select-wrap">
+                    <select id="typeFilter" aria-label="Filter by type">
+                        <option value="all">All Types</option>
+                        <option value="image">Images</option>
+                        <option value="video">Videos</option>
+                        <option value="audio">Audio</option>
+                        <option value="text">Text</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+                <div class="select-wrap">
+                    <select id="sortSelect" aria-label="Sort the list">
+                        <option value="newest">Newest</option>
+                        <option value="oldest">Oldest</option>
+                        <option value="confidence">Highest Confidence</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+            </section>
+
+            <!-- History table (rows are filled by history.js) -->
+            <section class="history-table" id="tableWrap">
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>File</th>
+                                <th>Type</th>
+                                <th>Result</th>
+                                <th>Confidence</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Pagination -->
+            <section class="pagination-row" id="paginationRow">
+                <p class="page-summary" id="pageSummary" aria-live="polite"></p>
+                <nav class="pagination" id="pagination" aria-label="Pages"></nav>
+            </section>
+
+            <!-- Empty state (no history yet, or nothing matches the filters) -->
+            <section class="empty-history" id="emptyState" hidden>
+                <div class="empty-icon"><i class="fa-solid fa-folder-open" id="emptyIcon"></i></div>
+                <h2 id="emptyTitle">No Analysis History Yet</h2>
+                <p id="emptyText">Start your first AI detection and every completed scan will appear here.</p>
+                <a href="../analyze/analyze.html" class="btn btn-primary" id="emptyStart"><i class="fa-solid fa-plus"></i> Analyze Your First File</a>
+                <button type="button" class="btn btn-ghost" id="clearFilters" hidden><i class="fa-solid fa-rotate-left"></i> Clear filters</button>
+            </section>
+
+        </main>
+    </div>
+
+</div>
+
+<!-- Delete confirmation -->
+<dialog class="modal" id="deleteDialog" aria-labelledby="deleteTitle">
+    <div class="modal-body">
+        <div class="modal-icon"><i class="fa-regular fa-trash-can"></i></div>
+        <h2 id="deleteTitle">Delete this analysis?</h2>
+        <p class="modal-sub"><strong id="deleteName"></strong> will be removed from your history.</p>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="deleteCancel">Cancel</button>
+            <button type="button" class="btn btn-danger" id="deleteConfirm"><i class="fa-solid fa-trash"></i> Delete</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- Toast message (filled by JS) -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../assets/js/app-shell.js"></script>
+<script src="../../assets/js/history.js"></script>
+
+</body>
+</html>

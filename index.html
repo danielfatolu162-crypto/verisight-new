@@ -4,82 +4,82 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="VeriSight analyzes images, videos, audio and text to estimate authenticity and explain the results.">
-    <title>VeriSight | Verify What's Real</title>
+    <meta name="theme-color" content="#030712">
+    <title>VeriSight | Verify What’s Real</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" href="assets/images/verisight-logo.svg" type="image/svg+xml">
-   <link rel="stylesheet" href="assets/css/landing.css">
+    <link rel="stylesheet" href="assets/css/landing.css">
 </head>
 <body>
+
+<a class="skip" href="#main">Skip to content</a>
 
 <!-- Animated background glow -->
 <div class="aurora" aria-hidden="true"><i></i><i></i></div>
 
+<!-- Dim layer behind the mobile menu -->
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
 <!-- ================= HEADER ================= -->
 <header class="header" id="header">
     <nav class="nav container" aria-label="Main">
-        <a href="#home" class="logo">
+
+        <a href="#home" class="logo" aria-label="VeriSight home">
             <img src="assets/images/verisight-dark.png" alt="" width="46" height="46">
             <span>VeriSight</span>
         </a>
 
+        <!-- Nav links (desktop row / mobile dropdown) -->
         <ul class="links" id="links">
-            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#home">Home</a></li>
             <li><a href="#features">Features</a></li>
-            <li><a href="#pricing">Pricing</a></li>
-            <li><a href="#api">API</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
             <li class="m-actions">
                 <a class="btn outline" href="pages/auth/signin.html">Sign In</a>
-               <a class="btn primary sm d-only" href="pages/auth/signin.html">
-    Get Started <i class="fa-solid fa-arrow-right"></i>
-</a>
+                <a class="btn primary" href="pages/auth/signin.html">
+                    <span>Get Started</span> <i class="fa-solid fa-arrow-right"></i>
+                </a>
             </li>
         </ul>
 
         <div class="actions">
-    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark and light mode">
-        <i class="fa-solid fa-moon"></i>
-    </button>
+            <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark and light mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
 
-    <a class="btn outline sm d-only" href="pages/auth/signin.html">
-        Sign In
-    </a>
+            <a class="btn outline sm signin" href="pages/auth/signin.html">Sign In</a>
 
-   <a class="btn primary get-started" href="pages/auth/signin.html">
-    <span>Get Started</span> <i class="fa-solid fa-arrow-right"></i>
-    </a>
+            <a class="btn primary sm get-started" href="pages/auth/signup.html">
+                <span>Get Started</span> <i class="fa-solid fa-arrow-right"></i>
+            </a>
 
-    <button
-        class="icon-btn menu-btn"
-        id="menu-btn"
-        type="button"
-        aria-label="Open menu"
-        aria-expanded="false"
-        aria-controls="links">
-        <i class="fa-solid fa-bars"></i>
-    </button>
-</div>
+            <button class="icon-btn menu-btn" id="menu-btn" type="button"
+                    aria-label="Open menu" aria-expanded="false" aria-controls="links">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
     </nav>
 </header>
 
-<main>
+<main id="main">
 <!-- ================= HERO ================= -->
 <section class="hero" id="home">
     <div class="hero-grid container">
 
         <div class="copy">
-            <p class="badge rise" style="--i:0"><i class="fa-solid fa-bolt"></i> AI-Powered Verification Platform</p>
-            <h1 class="title rise" style="--i:1">Verify What's <span class="grad">Real.</span></h1>
+            <p class="badge rise" style="--i:0"><i class="fa-solid fa-bolt"></i> <span>AI-Powered Verification Platform</span></p>
+            <h1 class="title rise" style="--i:1">Verify What’s <span class="grad">Real.</span></h1>
             <p class="lead rise" style="--i:2">Analyze images, videos, audio, and text with AI-powered forensic analysis to estimate authenticity and explain the results.</p>
             <div class="cta rise" style="--i:3">
-      <a class="btn primary lg" href="pages/analyzer/analyzer.html">
-    Analyze Now <i class="fa-solid fa-arrow-right"></i>
-</a>
+                <a class="btn primary lg" href="pages/auth/signin.html">
+                    <span>Analyze Now</span> <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a class="btn outline lg" href="#features">
+                    <span>See Features</span> <i class="fa-solid fa-chevron-down"></i>
+                </a>
             </div>
         </div>
 
@@ -130,10 +130,12 @@
             </div>
         </div>
     </div>
+</section>
 
-    <!-- ================= FEATURE STRIP ================= -->
+<!-- ================= FEATURE STRIP ================= -->
+<section class="features" id="features" aria-label="Features">
     <div class="container">
-        <ul class="strip rise" id="features" style="--i:6">
+        <ul class="strip rise" style="--i:6">
             <li><i class="fa-solid fa-bolt"></i><div><h3>Fast &amp; Accurate</h3><p>AI Analysis</p></div></li>
             <li><i class="fa-solid fa-shield-halved"></i><div><h3>Trusted &amp; Secure</h3><p>Your Data is Safe</p></div></li>
             <li><i class="fa-solid fa-globe"></i><div><h3>Multi-Format Support</h3><p>Images, Videos, Audio, Text</p></div></li>

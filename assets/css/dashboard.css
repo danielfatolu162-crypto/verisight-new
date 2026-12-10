@@ -69,7 +69,7 @@ img { max-width: 100%; }
 /* ---------- 3. Layout ---------- */
 .app { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; }
 .main { min-width: 0; display: flex; flex-direction: column; }
-.content { padding: 8px 32px 40px; display: grid; gap: 22px; }
+.content { padding: 8px 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 
 /* ---------- 4. Sidebar ---------- */
 .sidebar {
@@ -137,6 +137,16 @@ img { max-width: 100%; }
 .side-upgrade p { margin: 8px 0 14px; font-size: 0.88rem; line-height: 1.5; color: var(--muted); }
 
 .logout { margin-top: 10px; }
+.side-upgrade[hidden] + .logout { margin-top: auto; }
+
+/* In the light theme the sidebar stays navy, like the History mockup */
+[data-theme="light"] .sidebar { background: #0b1d4d; border-right-color: transparent; }
+[data-theme="light"] .sidebar .brand,
+[data-theme="light"] .sidebar .side-upgrade h3 { color: #fff; }
+[data-theme="light"] .sidebar .nav-link { color: rgba(255, 255, 255, 0.88); }
+[data-theme="light"] .sidebar .nav-link:not(.active):hover { background: rgba(255, 255, 255, 0.09); }
+[data-theme="light"] .sidebar .nav-divider { background: rgba(255, 255, 255, 0.14); }
+[data-theme="light"] .sidebar .side-upgrade p { color: rgba(220, 232, 255, 0.8); }
 
 /* ---------- 5. Top bar ---------- */
 .topbar {
